@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca.ca_factory.factory module - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca.ca_factory.factory module - tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,11 +196,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
@@ -294,61 +297,43 @@ intermediates (<code class="docutils literal notranslate"><span class="pre">vali
 <li><p>Business-level rules (duplicate CN detection, rotation policies, etc.).</p></li>
 </ul>
 <dl class="field-list simple">
-<dt class="field-odd">type ca_loader<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.ca_factory.utils.file_loader.html#tiny_ca.ca_factory.utils.file_loader.ICALoader" title="tiny_ca.ca_factory.utils.file_loader.ICALoader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ICALoader</span></code></a> | <a class="reference internal" href="tiny_ca.ca_factory.utils.signer_loader.html#tiny_ca.ca_factory.utils.signer_loader.ISignerCALoader" title="tiny_ca.ca_factory.utils.signer_loader.ISignerCALoader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ISignerCALoader</span></code></a></span></p>
-</dd>
-<dt class="field-even">param ca_loader<span class="colon">:</span></dt>
-<dd class="field-even"><p>Provider of the CA certificate, base Subject info and either the CA
+<dt class="field-odd">param ca_loader<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Provider of the CA certificate, base Subject info and either the CA
 private key (<code class="docutils literal notranslate"><span class="pre">ICALoader</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">CAFileLoader</span></code>) or an external
 signer (<code class="docutils literal notranslate"><span class="pre">ISignerCALoader</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">SignerCALoader</span></code> backed by an
 HSM).  RSA, ECDSA (P-256 / P-384) and Ed25519 CA keys are supported.</p>
 </dd>
-<dt class="field-odd">type ca_loader<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ICALoader | ISignerCALoader</p>
-</dd>
-<dt class="field-even">type logger<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+<dt class="field-even">type ca_loader<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.ca_factory.utils.file_loader.html#tiny_ca.ca_factory.utils.file_loader.ICALoader" title="tiny_ca.ca_factory.utils.file_loader.ICALoader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ICALoader</span></code></a> | <a class="reference internal" href="tiny_ca.ca_factory.utils.signer_loader.html#tiny_ca.ca_factory.utils.signer_loader.ISignerCALoader" title="tiny_ca.ca_factory.utils.signer_loader.ISignerCALoader"><code class="xref py py-class docutils literal notranslate"><span class="pre">ISignerCALoader</span></code></a></span></p>
 </dd>
 <dt class="field-odd">param logger<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Logger for operational messages.  Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code>.</p>
 </dd>
 <dt class="field-even">type logger<span class="colon">:</span></dt>
-<dd class="field-even"><p>Logger | None</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
-<dt class="field-odd">type crl_distribution_points<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
-</dd>
-<dt class="field-even">param crl_distribution_points<span class="colon">:</span></dt>
-<dd class="field-even"><p>URLs where this CA publishes its CRL (e.g.
+<dt class="field-odd">param crl_distribution_points<span class="colon">:</span></dt>
+<dd class="field-odd"><p>URLs where this CA publishes its CRL (e.g.
 <code class="docutils literal notranslate"><span class="pre">[&quot;http://pki.example/crl.pem&quot;]</span></code>).  When set, every issued
 certificate gets a <code class="docutils literal notranslate"><span class="pre">CRLDistributionPoints</span></code> extension so relying
 parties can find the CRL.</p>
 </dd>
-<dt class="field-odd">type crl_distribution_points<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Sequence[str] | None</p>
-</dd>
-<dt class="field-even">type ca_issuers_urls<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+<dt class="field-even">type crl_distribution_points<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 <dt class="field-odd">param ca_issuers_urls<span class="colon">:</span></dt>
 <dd class="field-odd"><p>URLs where the CA certificate can be downloaded; added as
 <code class="docutils literal notranslate"><span class="pre">caIssuers</span></code> entries of <code class="docutils literal notranslate"><span class="pre">AuthorityInformationAccess</span></code>.</p>
 </dd>
 <dt class="field-even">type ca_issuers_urls<span class="colon">:</span></dt>
-<dd class="field-even"><p>Sequence[str] | None</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
-<dt class="field-odd">type ocsp_urls<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
-</dd>
-<dt class="field-even">param ocsp_urls<span class="colon">:</span></dt>
-<dd class="field-even"><p>OCSP responder URLs; added as <code class="docutils literal notranslate"><span class="pre">OCSP</span></code> entries of
+<dt class="field-odd">param ocsp_urls<span class="colon">:</span></dt>
+<dd class="field-odd"><p>OCSP responder URLs; added as <code class="docutils literal notranslate"><span class="pre">OCSP</span></code> entries of
 <code class="docutils literal notranslate"><span class="pre">AuthorityInformationAccess</span></code>.</p>
 </dd>
-<dt class="field-odd">type ocsp_urls<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Sequence[str] | None</p>
-</dd>
-<dt class="field-even">type certificate_policies<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+<dt class="field-even">type ocsp_urls<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 <dt class="field-odd">param certificate_policies<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Dotted policy OIDs (e.g. your organisation’s certificate policy)
@@ -356,23 +341,20 @@ written as a <code class="docutils literal notranslate"><span class="pre">Certif
 certificate this CA issues, renews or co-signs.</p>
 </dd>
 <dt class="field-even">type certificate_policies<span class="colon">:</span></dt>
-<dd class="field-even"><p>Sequence[str]</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
 </dd>
-<dt class="field-odd">type cps_uri<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
-</dd>
-<dt class="field-even">param cps_uri<span class="colon">:</span></dt>
-<dd class="field-even"><p>URI of the Certification Practice Statement, attached as a CPS
+<dt class="field-odd">param cps_uri<span class="colon">:</span></dt>
+<dd class="field-odd"><p>URI of the Certification Practice Statement, attached as a CPS
 qualifier to every policy.  Requires <em>certificate_policies</em>.</p>
 </dd>
-<dt class="field-odd">type cps_uri<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str | None</p>
+<dt class="field-even">type cps_uri<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
-<dt class="field-even">raises TypeError<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <em>ca_loader</em> implements neither <code class="docutils literal notranslate"><span class="pre">ICALoader</span></code> nor <code class="docutils literal notranslate"><span class="pre">ISignerCALoader</span></code>.</p>
+<dt class="field-odd">raises TypeError<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If <em>ca_loader</em> implements neither <code class="docutils literal notranslate"><span class="pre">ICALoader</span></code> nor <code class="docutils literal notranslate"><span class="pre">ISignerCALoader</span></code>.</p>
 </dd>
-<dt class="field-odd">raises ValueError<span class="colon">:</span></dt>
-<dd class="field-odd"><p>If a policy OID is malformed or <em>cps_uri</em> is given without policies.</p>
+<dt class="field-even">raises ValueError<span class="colon">:</span></dt>
+<dd class="field-even"><p>If a policy OID is malformed or <em>cps_uri</em> is given without policies.</p>
 </dd>
 </dl>
 <dl class="py method">
@@ -403,7 +385,7 @@ qualifier to every policy.  Requires <em>certificate_policies</em>.</p>
 (e.g. <code class="docutils literal notranslate"><span class="pre">AsyncDBHandler.get_revoked_certificates</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRevocationList</span></code></span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateRevocationList" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRevocationList</span></code></a></span></p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -426,11 +408,11 @@ and <code class="docutils literal notranslate"><span class="pre">AuthorityKeyIde
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>revoked_certs</strong> (<em>Iterable</em>) – Revoked certificate records as returned by
+<li><p><strong>revoked_certs</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterable</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>]</span>) – Revoked certificate records as returned by
 <code class="docutils literal notranslate"><span class="pre">BaseDB.get_revoked_certificates</span></code> — ORM records, SQLAlchemy rows
 or <code class="docutils literal notranslate"><span class="pre">(serial,</span> <span class="pre">revocation_date[,</span> <span class="pre">reason])</span></code> tuples.</p></li>
-<li><p><strong>days_valid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Number of days until <code class="docutils literal notranslate"><span class="pre">nextUpdate</span></code>.  Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
-<li><p><strong>crl_number</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Explicit CRL sequence number.  <code class="docutils literal notranslate"><span class="pre">None</span></code> derives a monotonically
+<li><p><strong>days_valid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of days until <code class="docutils literal notranslate"><span class="pre">nextUpdate</span></code>.  Default: <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p><strong>crl_number</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Explicit CRL sequence number.  <code class="docutils literal notranslate"><span class="pre">None</span></code> derives a monotonically
 increasing number from the current time in microseconds, so no
 external state is required.</p></li>
 </ul>
@@ -439,7 +421,7 @@ external state is required.</p></li>
 <dd class="field-even"><p>The signed CRL object.  The caller is responsible for persisting it.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>x509.CertificateRevocationList</p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateRevocationList" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRevocationList</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -458,21 +440,21 @@ during bootstrap to establish the trust anchor for the PKI.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>common_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Common Name (CN) for the CA Subject / Issuer fields.</p></li>
-<li><p><strong>organization</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Organization (O) field.</p></li>
-<li><p><strong>country</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Two-letter ISO 3166-1 alpha-2 country code (C field).</p></li>
-<li><p><strong>key_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – RSA key length in bits (ignored for EC / Ed25519).</p></li>
-<li><p><strong>days_valid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Validity period in calendar days.  Default: <code class="docutils literal notranslate"><span class="pre">3650</span></code> (≈10 years).</p></li>
-<li><p><strong>valid_from</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime.datetime</em></a><em> | </em><em>None</em>) – Start of the validity period.  <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the current UTC time.</p></li>
-<li><p><strong>logger</strong> (<em>Logger</em><em> | </em><em>None</em>) – Optional logger.  Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code>.</p></li>
-<li><p><strong>key_algorithm</strong> (<a class="reference internal" href="tiny_ca.html#tiny_ca.KeyAlgorithm" title="tiny_ca.KeyAlgorithm"><em>KeyAlgorithm</em></a>) – Algorithm of the CA key pair.  Default: RSA.</p></li>
+<li><p><strong>common_name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Common Name (CN) for the CA Subject / Issuer fields.</p></li>
+<li><p><strong>organization</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Organization (O) field.</p></li>
+<li><p><strong>country</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Two-letter ISO 3166-1 alpha-2 country code (C field).</p></li>
+<li><p><strong>key_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – RSA key length in bits (ignored for EC / Ed25519).</p></li>
+<li><p><strong>days_valid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Validity period in calendar days.  Default: <code class="docutils literal notranslate"><span class="pre">3650</span></code> (≈10 years).</p></li>
+<li><p><strong>valid_from</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Start of the validity period.  <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the current UTC time.</p></li>
+<li><p><strong>logger</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Optional logger.  Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code>.</p></li>
+<li><p><strong>key_algorithm</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.const.html#tiny_ca.const.KeyAlgorithm" title="tiny_ca.const.KeyAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyAlgorithm</span></code></a></span>) – Algorithm of the CA key pair.  Default: RSA.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(certificate,</span> <span class="pre">private_key)</span></code> — both must be persisted by the caller.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[x509.Certificate, <a class="reference internal" href="tiny_ca.utils.keys.html#tiny_ca.utils.keys.PrivateKey" title="tiny_ca.utils.keys.PrivateKey">PrivateKey</a>]</p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a>, <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a>]</span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.InvalidRangeTimeCertificate" title="tiny_ca.exc.InvalidRangeTimeCertificate"><strong>InvalidRangeTimeCertificate</strong></a> – If the computed expiry date is already in the past.</p>
@@ -498,7 +480,7 @@ with <code class="docutils literal notranslate"><span class="pre">SignerCALoader
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -533,11 +515,11 @@ extensions are ignored.  Extensions are the same as for
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>subject_key</strong> (<em>CertificateSigningRequest</em><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey" title="(in Cryptography v51.0.0-dev1)"><em>RSAPublicKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey" title="(in Cryptography v51.0.0-dev1)"><em>EllipticCurvePublicKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey" title="(in Cryptography v51.0.0-dev1)"><em>Ed25519PublicKey</em></a>)</p></li>
+<li><p><strong>subject_key</strong> (<em>CertificateSigningRequest</em><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey" title="(in Cryptography v52.0.0-dev1)"><em>RSAPublicKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey" title="(in Cryptography v52.0.0-dev1)"><em>EllipticCurvePublicKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey" title="(in Cryptography v52.0.0-dev1)"><em>Ed25519PublicKey</em></a>)</p></li>
 <li><p><strong>common_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
 <li><p><strong>days_valid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
 <li><p><strong>valid_from</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
@@ -566,10 +548,10 @@ was valid or trusted before co-signing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cert</strong> (<em>x509.Certificate</em>) – The source certificate.</p></li>
-<li><p><strong>days_valid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Override the validity duration; <code class="docutils literal notranslate"><span class="pre">None</span></code> keeps the original window.</p></li>
-<li><p><strong>valid_from</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime.datetime</em></a><em> | </em><em>None</em>) – Start of the overridden window (ignored when <em>days_valid</em> is None).</p></li>
-<li><p><strong>serial_type</strong> (<a class="reference internal" href="tiny_ca.html#tiny_ca.CertType" title="tiny_ca.CertType"><em>CertType</em></a><em> | </em><em>None</em>) – Serial prefix for the co-signed certificate.  <code class="docutils literal notranslate"><span class="pre">None</span></code> uses
+<li><p><strong>cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span>) – The source certificate.</p></li>
+<li><p><strong>days_valid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Override the validity duration; <code class="docutils literal notranslate"><span class="pre">None</span></code> keeps the original window.</p></li>
+<li><p><strong>valid_from</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Start of the overridden window (ignored when <em>days_valid</em> is None).</p></li>
+<li><p><strong>serial_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.const.html#tiny_ca.const.CertType" title="tiny_ca.const.CertType"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertType</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Serial prefix for the co-signed certificate.  <code class="docutils literal notranslate"><span class="pre">None</span></code> uses
 <code class="docutils literal notranslate"><span class="pre">CertType.CA</span></code> for CA certificates and <code class="docutils literal notranslate"><span class="pre">CertType.SERVICE</span></code>
 otherwise.</p></li>
 </ul>
@@ -578,7 +560,7 @@ otherwise.</p></li>
 <dd class="field-even"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.InvalidRangeTimeCertificate" title="tiny_ca.exc.InvalidRangeTimeCertificate"><strong>InvalidRangeTimeCertificate</strong></a> – If <em>days_valid</em> is provided and the computed expiry is in the past.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -591,19 +573,19 @@ otherwise.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cert</strong> (<em>x509.Certificate</em>) – The leaf certificate to export.</p></li>
-<li><p><strong>private_key</strong> (<a class="reference internal" href="tiny_ca.utils.keys.html#tiny_ca.utils.keys.PrivateKey" title="tiny_ca.utils.keys.PrivateKey"><em>PrivateKey</em></a>) – The private key corresponding to <em>cert</em>’s public key.</p></li>
-<li><p><strong>password</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a><em> | </em><em>None</em>) – Password to encrypt the bundle.  <code class="docutils literal notranslate"><span class="pre">None</span></code> produces an unencrypted
+<li><p><strong>cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span>) – The leaf certificate to export.</p></li>
+<li><p><strong>private_key</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a></span>) – The private key corresponding to <em>cert</em>’s public key.</p></li>
+<li><p><strong>password</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Password to encrypt the bundle.  <code class="docutils literal notranslate"><span class="pre">None</span></code> produces an unencrypted
 bundle and logs a warning (not recommended for production); an
 empty password raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></li>
-<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Friendly name (alias).  Defaults to the certificate’s Common Name.</p></li>
+<li><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Friendly name (alias).  Defaults to the certificate’s Common Name.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Raw DER-encoded PKCS#12 bytes.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)">bytes</a></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bytes</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -616,7 +598,7 @@ empty password raises <code class="docutils literal notranslate"><span class="pr
 — leaf first, root last (the <code class="docutils literal notranslate"><span class="pre">fullchain.pem</span></code> convention).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code>]</span></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a>]</span></p>
 </dd>
 <dt class="field-even">Parameters<span class="colon">:</span></dt>
 <dd class="field-even"><p><strong>cert</strong> (<em>Certificate</em>)</p>
@@ -631,6 +613,12 @@ empty password raises <code class="docutils literal notranslate"><span class="pr
 <p>The method never performs cryptographic verification — use
 <a class="reference internal" href="#tiny_ca.ca_factory.factory.CertificateFactory.validate_cert" title="tiny_ca.ca_factory.factory.CertificateFactory.validate_cert"><code class="xref py py-meth docutils literal notranslate"><span class="pre">validate_cert()</span></code></a> for that.  It is therefore safe to call on
 certificates from <em>any</em> issuer.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">details</span> <span class="o">=</span> <span class="n">CertificateFactory</span><span class="o">.</span><span class="n">inspect_certificate</span><span class="p">(</span><span class="n">cert</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">details</span><span class="o">.</span><span class="n">common_name</span>
+<span class="go">'nginx.internal'</span>
+</pre></div>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateDetails" title="tiny_ca.models.certificate.CertificateDetails"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateDetails</span></code></a></span></p>
@@ -639,12 +627,6 @@ certificates from <em>any</em> issuer.</p>
 <dd class="field-even"><p><strong>cert</strong> (<em>Certificate</em>)</p>
 </dd>
 </dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">details</span> <span class="o">=</span> <span class="n">CertificateFactory</span><span class="o">.</span><span class="n">inspect_certificate</span><span class="p">(</span><span class="n">cert</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">details</span><span class="o">.</span><span class="n">common_name</span>
-<span class="go">'nginx.internal'</span>
-</pre></div>
-</div>
 </dd></dl>
 
 <dl class="py method">
@@ -665,24 +647,24 @@ certificates from <em>any</em> issuer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>common_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Common Name (CN) for the new certificate’s Subject.</p></li>
-<li><p><strong>serial_type</strong> (<a class="reference internal" href="tiny_ca.html#tiny_ca.CertType" title="tiny_ca.CertType"><em>CertType</em></a>) – Certificate category used when encoding the serial number.</p></li>
-<li><p><strong>key_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – RSA key length in bits (ignored for EC / Ed25519).</p></li>
-<li><p><strong>days_valid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) – Validity period in calendar days.  Default: <code class="docutils literal notranslate"><span class="pre">365</span></code>.</p></li>
-<li><p><strong>valid_from</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime.datetime</em></a><em> | </em><em>None</em>) – Start of the validity period.  <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the current UTC time.</p></li>
-<li><p><strong>email</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Optional email address added as an <code class="docutils literal notranslate"><span class="pre">emailAddress</span></code> Subject attribute.</p></li>
-<li><p><strong>is_server_cert</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Adds <code class="docutils literal notranslate"><span class="pre">ServerAuth</span></code> EKU and includes <em>common_name</em> as a DNS SAN.</p></li>
-<li><p><strong>is_client_cert</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – Adds <code class="docutils literal notranslate"><span class="pre">ClientAuth</span></code> EKU.</p></li>
-<li><p><strong>san_dns</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) – Additional DNS names for the Subject Alternative Name extension.</p></li>
-<li><p><strong>san_ip</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>IPv4Address</em><em> | </em><em>IPv6Address</em><em>] </em><em>| </em><em>None</em>) – IP addresses for the Subject Alternative Name extension.</p></li>
-<li><p><strong>key_algorithm</strong> (<a class="reference internal" href="tiny_ca.html#tiny_ca.KeyAlgorithm" title="tiny_ca.KeyAlgorithm"><em>KeyAlgorithm</em></a>) – Algorithm of the new key pair.  Default: RSA.</p></li>
+<li><p><strong>common_name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Common Name (CN) for the new certificate’s Subject.</p></li>
+<li><p><strong>serial_type</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.const.html#tiny_ca.const.CertType" title="tiny_ca.const.CertType"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertType</span></code></a></span>) – Certificate category used when encoding the serial number.</p></li>
+<li><p><strong>key_size</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – RSA key length in bits (ignored for EC / Ed25519).</p></li>
+<li><p><strong>days_valid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Validity period in calendar days.  Default: <code class="docutils literal notranslate"><span class="pre">365</span></code>.</p></li>
+<li><p><strong>valid_from</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Start of the validity period.  <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the current UTC time.</p></li>
+<li><p><strong>email</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Optional email address added as an <code class="docutils literal notranslate"><span class="pre">emailAddress</span></code> Subject attribute.</p></li>
+<li><p><strong>is_server_cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Adds <code class="docutils literal notranslate"><span class="pre">ServerAuth</span></code> EKU and includes <em>common_name</em> as a DNS SAN.</p></li>
+<li><p><strong>is_client_cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Adds <code class="docutils literal notranslate"><span class="pre">ClientAuth</span></code> EKU.</p></li>
+<li><p><strong>san_dns</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Additional DNS names for the Subject Alternative Name extension.</p></li>
+<li><p><strong>san_ip</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code></a>] | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – IP addresses for the Subject Alternative Name extension.</p></li>
+<li><p><strong>key_algorithm</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.const.html#tiny_ca.const.KeyAlgorithm" title="tiny_ca.const.KeyAlgorithm"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyAlgorithm</span></code></a></span>) – Algorithm of the new key pair.  Default: RSA.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(certificate,</span> <span class="pre">private_key,</span> <span class="pre">csr)</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[x509.Certificate, <a class="reference internal" href="tiny_ca.utils.keys.html#tiny_ca.utils.keys.PrivateKey" title="tiny_ca.utils.keys.PrivateKey">PrivateKey</a>, x509.CertificateSigningRequest]</p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a>, <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a>, <a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateSigningRequest" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateSigningRequest</span></code></a>]</span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -714,7 +696,7 @@ intermediate when it issues, renews or co-signs.</p>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">(intermediate_ca_cert,</span> <span class="pre">intermediate_ca_key)</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[x509.Certificate, <a class="reference internal" href="tiny_ca.utils.keys.html#tiny_ca.utils.keys.PrivateKey" title="tiny_ca.utils.keys.PrivateKey">PrivateKey</a>]</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a>, <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a>]</span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -746,7 +728,7 @@ certificate stays <code class="docutils literal notranslate"><span class="pre">D
 <dd class="field-odd"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.InvalidRangeTimeCertificate" title="tiny_ca.exc.InvalidRangeTimeCertificate"><strong>InvalidRangeTimeCertificate</strong></a> – If the computed expiry is already in the past.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -772,7 +754,7 @@ For certificates issued by an intermediate CA use
 <dd class="field-odd"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.ValidationCertError" title="tiny_ca.exc.ValidationCertError"><strong>ValidationCertError</strong></a> – If the issuer, validity window or signature check fails.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>cert</strong> (<em>Certificate</em>)</p>
@@ -793,8 +775,8 @@ respected and that every certificate below a CA with
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cert</strong> (<em>x509.Certificate</em>) – The certificate to validate (usually a leaf).</p></li>
-<li><p><strong>intermediates</strong> (<em>Sequence</em><em>[</em><em>x509.Certificate</em><em>]</em>) – Untrusted intermediate CA certificates that may be needed to
+<li><p><strong>cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a></span>) – The certificate to validate (usually a leaf).</p></li>
+<li><p><strong>intermediates</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sequence</span></code></a>[<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a>]</span>) – Untrusted intermediate CA certificates that may be needed to
 build the path.  Order does not matter.</p></li>
 </ul>
 </dd>
@@ -802,7 +784,7 @@ build the path.  Order does not matter.</p></li>
 <dd class="field-even"><p>The validated path, leaf first and the CA root last.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[x509.Certificate]</p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a>]</span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.ValidationCertError" title="tiny_ca.exc.ValidationCertError"><strong>ValidationCertError</strong></a> – If no valid path to the CA exists.</p>
@@ -820,7 +802,7 @@ build the path.  Order does not matter.</p></li>
     or the CRL has expired (<code class="docutils literal notranslate"><span class="pre">nextUpdate</span></code> is in the past).</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>crl</strong> (<em>CertificateRevocationList</em>)</p>
@@ -915,7 +897,7 @@ build the path.  Order does not matter.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

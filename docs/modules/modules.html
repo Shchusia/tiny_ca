@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca - tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,11 +196,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
@@ -262,6 +265,7 @@
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.BaseDB.get_revoked_certificates"><code class="docutils literal notranslate"><span class="pre">BaseDB.get_revoked_certificates()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.BaseDB.list_all"><code class="docutils literal notranslate"><span class="pre">BaseDB.list_all()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.BaseDB.register_cert_in_db"><code class="docutils literal notranslate"><span class="pre">BaseDB.register_cert_in_db()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.BaseDB.register_ssh_cert"><code class="docutils literal notranslate"><span class="pre">BaseDB.register_ssh_cert()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.BaseDB.revoke_certificate"><code class="docutils literal notranslate"><span class="pre">BaseDB.revoke_certificate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.BaseDB.update_status_expired"><code class="docutils literal notranslate"><span class="pre">BaseDB.update_status_expired()</span></code></a></li>
 </ul>
@@ -452,11 +456,14 @@
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDBHandler.get_revoked_certificates"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.get_revoked_certificates()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDBHandler.list_all"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.list_all()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDBHandler.register_cert_in_db"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.register_cert_in_db()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDBHandler.register_ssh_cert"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.register_ssh_cert()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDBHandler.revoke_certificate"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.revoke_certificate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDBHandler.update_status_expired"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.update_status_expired()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="tiny_ca.html#tiny_ca.SyncDatabaseManager"><code class="docutils literal notranslate"><span class="pre">SyncDatabaseManager</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="tiny_ca.html#tiny_ca.sign_ssh_user_certificate"><code class="docutils literal notranslate"><span class="pre">sign_ssh_user_certificate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="tiny_ca.html#tiny_ca.ssh_public_key"><code class="docutils literal notranslate"><span class="pre">ssh_public_key()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tiny_ca.html#subpackages">Subpackages</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tiny_ca.ca_factory.html">tiny_ca.ca_factory package</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.ca_factory.html#tiny_ca.ca_factory.CAFileLoader"><code class="docutils literal notranslate"><span class="pre">CAFileLoader</span></code></a></li>
@@ -537,6 +544,7 @@
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.FileAlreadyExists"><code class="docutils literal notranslate"><span class="pre">FileAlreadyExists</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.InvalidPathError"><code class="docutils literal notranslate"><span class="pre">InvalidPathError</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.InvalidRangeTimeCertificate"><code class="docutils literal notranslate"><span class="pre">InvalidRangeTimeCertificate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.InvalidSSHKeyError"><code class="docutils literal notranslate"><span class="pre">InvalidSSHKeyError</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.IsNotFile"><code class="docutils literal notranslate"><span class="pre">IsNotFile</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.NameConstraintViolation"><code class="docutils literal notranslate"><span class="pre">NameConstraintViolation</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.NotExistCertFile"><code class="docutils literal notranslate"><span class="pre">NotExistCertFile</span></code></a></li>
@@ -554,6 +562,13 @@
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.sign_builder"><code class="docutils literal notranslate"><span class="pre">sign_builder()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.sign_bytes"><code class="docutils literal notranslate"><span class="pre">sign_bytes()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.verify_signature"><code class="docutils literal notranslate"><span class="pre">verify_signature()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tiny_ca.ssh.html">tiny_ca.ssh module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tiny_ca.ssh.html#tiny_ca.ssh.DEFAULT_SSH_EXTENSIONS"><code class="docutils literal notranslate"><span class="pre">DEFAULT_SSH_EXTENSIONS</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tiny_ca.ssh.html#tiny_ca.ssh.sign_ssh_user_certificate"><code class="docutils literal notranslate"><span class="pre">sign_ssh_user_certificate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tiny_ca.ssh.html#tiny_ca.ssh.ssh_certificate_fields"><code class="docutils literal notranslate"><span class="pre">ssh_certificate_fields()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tiny_ca.ssh.html#tiny_ca.ssh.ssh_public_key"><code class="docutils literal notranslate"><span class="pre">ssh_public_key()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -595,7 +610,7 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

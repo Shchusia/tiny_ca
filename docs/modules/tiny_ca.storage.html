@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca.storage package - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca.storage package - tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,11 +196,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
@@ -271,9 +274,9 @@ errors) should return <code class="docutils literal notranslate"><span class="pr
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>uuid_str</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – UUID string that identifies the sub-directory to delete.  This is
+<li><p><strong>uuid_str</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – UUID string that identifies the sub-directory to delete.  This is
 the value returned as the second element by <code class="docutils literal notranslate"><span class="pre">save_certificate</span></code>.</p></li>
-<li><p><strong>cert_path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>Path</em><em> | </em><em>None</em>) – Optional sub-path prepended before <em>uuid_str</em>, matching the
+<li><p><strong>cert_path</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Optional sub-path prepended before <em>uuid_str</em>, matching the
 <em>cert_path</em> used when the artefacts were saved.  <code class="docutils literal notranslate"><span class="pre">None</span></code> means
 <em>uuid_str</em> is directly under the backend’s root folder.</p></li>
 </ul>
@@ -287,7 +290,7 @@ the value returned as the second element by <code class="docutils literal notran
 </p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -315,29 +318,29 @@ and the target path already exists; silently replace when <code class="docutils 
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cert</strong> (<a class="reference internal" href="tiny_ca.storage.const.html#tiny_ca.storage.const.CryptoObject" title="tiny_ca.storage.const.CryptoObject"><em>CryptoObject</em></a>) – The cryptographic object to serialise and save.</p></li>
-<li><p><strong>file_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Base filename without extension (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;ca&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;my-service&quot;</span></code>).</p></li>
-<li><p><strong>cert_path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>Path</em><em> | </em><em>None</em>) – Optional sub-directory appended after the backend’s root folder.
+<li><p><strong>cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateRevocationList" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRevocationList</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateSigningRequest" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateSigningRequest</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PublicKey</span></code></a></span>) – The cryptographic object to serialise and save.</p></li>
+<li><p><strong>file_name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Base filename without extension (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;ca&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;my-service&quot;</span></code>).</p></li>
+<li><p><strong>cert_path</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Optional sub-directory appended after the backend’s root folder.
 <code class="docutils literal notranslate"><span class="pre">None</span></code> saves directly under the root.</p></li>
-<li><p><strong>uuid_str</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Explicit UUID for the issuance sub-directory.  Pass the UUID
+<li><p><strong>uuid_str</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Explicit UUID for the issuance sub-directory.  Pass the UUID
 returned by a previous call to group multiple artefacts in the
 same folder.  <code class="docutils literal notranslate"><span class="pre">None</span></code> triggers auto-generation.
 Ignored when <em>is_add_uuid</em> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
-<li><p><strong>encoding</strong> (<em>serialization.Encoding</em><em> | </em><em>None</em>) – Serialisation encoding override.  <code class="docutils literal notranslate"><span class="pre">None</span></code> falls back to the
+<li><p><strong>encoding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Encoding</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Serialisation encoding override.  <code class="docutils literal notranslate"><span class="pre">None</span></code> falls back to the
 implementation’s default (typically PEM).</p></li>
-<li><p><strong>private_format</strong> (<em>serialization.PrivateFormat</em><em> | </em><em>None</em>) – Format for private-key serialisation
+<li><p><strong>private_format</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrivateFormat</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Format for private-key serialisation
 (e.g. <code class="docutils literal notranslate"><span class="pre">TraditionalOpenSSL</span></code>, <code class="docutils literal notranslate"><span class="pre">PKCS8</span></code>).
 <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the implementation default.</p></li>
-<li><p><strong>public_format</strong> (<em>serialization.PublicFormat</em><em> | </em><em>None</em>) – Format for public-key serialisation
+<li><p><strong>public_format</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PublicFormat" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicFormat</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Format for public-key serialisation
 (e.g. <code class="docutils literal notranslate"><span class="pre">SubjectPublicKeyInfo</span></code>).
 <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the implementation default.</p></li>
-<li><p><strong>encryption_algorithm</strong> (<em>serialization.KeySerializationEncryption</em><em> | </em><em>None</em>) – Encryption wrapper for private keys
+<li><p><strong>encryption_algorithm</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySerializationEncryption</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Encryption wrapper for private keys
 (e.g. <code class="docutils literal notranslate"><span class="pre">NoEncryption</span></code>, <code class="docutils literal notranslate"><span class="pre">BestAvailableEncryption</span></code>).
 <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the implementation default.</p></li>
-<li><p><strong>is_add_uuid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), a UUID subdirectory is inserted into the
+<li><p><strong>is_add_uuid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), a UUID subdirectory is inserted into the
 path.  Set to <code class="docutils literal notranslate"><span class="pre">False</span></code> for singleton files such as CRLs that are
 regenerated in-place (<code class="docutils literal notranslate"><span class="pre">crl.pem</span></code>).</p></li>
-<li><p><strong>is_overwrite</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, silently replace an existing file at the computed
+<li><p><strong>is_overwrite</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, silently replace an existing file at the computed
 path.  When <code class="docutils literal notranslate"><span class="pre">False</span></code> (default), raise <code class="docutils literal notranslate"><span class="pre">FileAlreadyExists</span></code>.</p></li>
 </ul>
 </dd>
@@ -348,7 +351,7 @@ the value of <em>uuid_str</em>), or <code class="docutils literal notranslate"><
 <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[Path, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a> | None]</p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>]</span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -381,63 +384,45 @@ found and deleted together.</p>
 </pre></div>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">type base_folder<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></span></p>
-</dd>
-<dt class="field-even">param base_folder<span class="colon">:</span></dt>
-<dd class="field-even"><p>Root directory under which all certificates are stored.
+<dt class="field-odd">param base_folder<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Root directory under which all certificates are stored.
 Default: <code class="docutils literal notranslate"><span class="pre">&quot;./certs&quot;</span></code>.</p>
 </dd>
-<dt class="field-odd">type base_folder<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str | Path</p>
-</dd>
-<dt class="field-even">type base_encoding<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v51.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Encoding</span></code></a></span></p>
+<dt class="field-even">type base_folder<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></span></p>
 </dd>
 <dt class="field-odd">param base_encoding<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Default encoding for all serialised objects.  Default: PEM.</p>
 </dd>
 <dt class="field-even">type base_encoding<span class="colon">:</span></dt>
-<dd class="field-even"><p>serialization.Encoding</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Encoding</span></code></a></span></p>
 </dd>
-<dt class="field-odd">type base_private_format<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v51.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrivateFormat</span></code></a></span></p>
-</dd>
-<dt class="field-even">param base_private_format<span class="colon">:</span></dt>
-<dd class="field-even"><p>Default format for private-key files.  Default: <code class="docutils literal notranslate"><span class="pre">TraditionalOpenSSL</span></code>
+<dt class="field-odd">param base_private_format<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default format for private-key files.  Default: <code class="docutils literal notranslate"><span class="pre">TraditionalOpenSSL</span></code>
 (Ed25519 keys and encrypted keys always use PKCS#8).</p>
 </dd>
-<dt class="field-odd">type base_private_format<span class="colon">:</span></dt>
-<dd class="field-odd"><p>serialization.PrivateFormat</p>
-</dd>
-<dt class="field-even">type base_public_format<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicFormat</span></code></span></p>
+<dt class="field-even">type base_private_format<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrivateFormat</span></code></a></span></p>
 </dd>
 <dt class="field-odd">param base_public_format<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Default format for public-key files.  Default: <code class="docutils literal notranslate"><span class="pre">SubjectPublicKeyInfo</span></code>.</p>
 </dd>
 <dt class="field-even">type base_public_format<span class="colon">:</span></dt>
-<dd class="field-even"><p>serialization.PublicFormat</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PublicFormat" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicFormat</span></code></a></span></p>
 </dd>
-<dt class="field-odd">type base_encryption_algorithm<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v51.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySerializationEncryption</span></code></a></span></p>
-</dd>
-<dt class="field-even">param base_encryption_algorithm<span class="colon">:</span></dt>
-<dd class="field-even"><p>Default encryption applied to private-key files.  Default:
+<dt class="field-odd">param base_encryption_algorithm<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Default encryption applied to private-key files.  Default:
 <code class="docutils literal notranslate"><span class="pre">NoEncryption()</span></code> — pass <code class="docutils literal notranslate"><span class="pre">BestAvailableEncryption(password)</span></code> in
 production.</p>
 </dd>
-<dt class="field-odd">type base_encryption_algorithm<span class="colon">:</span></dt>
-<dd class="field-odd"><p>serialization.KeySerializationEncryption</p>
-</dd>
-<dt class="field-even">type logger<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+<dt class="field-even">type base_encryption_algorithm<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySerializationEncryption</span></code></a></span></p>
 </dd>
 <dt class="field-odd">param logger<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Logger for diagnostic messages.  Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code>.</p>
 </dd>
 <dt class="field-even">type logger<span class="colon">:</span></dt>
-<dd class="field-even"><p>Logger | None</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 </dl>
 <dl class="py method">
@@ -447,10 +432,10 @@ production.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>base_folder</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>)</p></li>
-<li><p><strong>base_encoding</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v51.0.0-dev1)"><em>Encoding</em></a>)</p></li>
-<li><p><strong>base_private_format</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v51.0.0-dev1)"><em>PrivateFormat</em></a>)</p></li>
+<li><p><strong>base_encoding</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v52.0.0-dev1)"><em>Encoding</em></a>)</p></li>
+<li><p><strong>base_private_format</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v52.0.0-dev1)"><em>PrivateFormat</em></a>)</p></li>
 <li><p><strong>base_public_format</strong> (<em>PublicFormat</em>)</p></li>
-<li><p><strong>base_encryption_algorithm</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v51.0.0-dev1)"><em>KeySerializationEncryption</em></a>)</p></li>
+<li><p><strong>base_encryption_algorithm</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v52.0.0-dev1)"><em>KeySerializationEncryption</em></a>)</p></li>
 <li><p><strong>logger</strong> (<a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><em>Logger</em></a><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
@@ -494,18 +479,18 @@ Only a genuine <code class="docutils literal notranslate"><span class="pre">OSEr
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>cert</strong> (<a class="reference internal" href="tiny_ca.storage.const.html#tiny_ca.storage.const.CryptoObject" title="tiny_ca.storage.const.CryptoObject"><em>CryptoObject</em></a>) – Cryptographic object to serialise and persist.</p></li>
-<li><p><strong>file_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – Base filename without extension (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;ca&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;nginx&quot;</span></code>).
+<li><p><strong>cert</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateRevocationList" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRevocationList</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.CertificateSigningRequest" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateSigningRequest</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PublicKey</span></code></a></span>) – Cryptographic object to serialise and persist.</p></li>
+<li><p><strong>file_name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Base filename without extension (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;ca&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;nginx&quot;</span></code>).
 Must not contain path separators.</p></li>
-<li><p><strong>cert_path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>Path</em><em> | </em><em>None</em>) – Optional relative sub-directory under <em>base_folder</em>.</p></li>
-<li><p><strong>uuid_str</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Reuse an existing UUID directory.  <code class="docutils literal notranslate"><span class="pre">None</span></code> auto-generates one.
+<li><p><strong>cert_path</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Optional relative sub-directory under <em>base_folder</em>.</p></li>
+<li><p><strong>uuid_str</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Reuse an existing UUID directory.  <code class="docutils literal notranslate"><span class="pre">None</span></code> auto-generates one.
 Ignored when <em>is_add_uuid</em> is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
-<li><p><strong>encoding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v51.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Encoding</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Per-call overrides of the instance defaults.</p></li>
-<li><p><strong>private_format</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v51.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrivateFormat</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Per-call overrides of the instance defaults.</p></li>
-<li><p><strong>public_format</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicFormat</span></code> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Per-call overrides of the instance defaults.</p></li>
-<li><p><strong>encryption_algorithm</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v51.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySerializationEncryption</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span>) – Per-call overrides of the instance defaults.</p></li>
-<li><p><strong>is_add_uuid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), a UUID subdirectory is inserted.</p></li>
-<li><p><strong>is_overwrite</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, replace an existing file; otherwise raise
+<li><p><strong>encoding</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.Encoding" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Encoding</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Per-call overrides of the instance defaults.</p></li>
+<li><p><strong>private_format</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PrivateFormat" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PrivateFormat</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Per-call overrides of the instance defaults.</p></li>
+<li><p><strong>public_format</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.PublicFormat" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublicFormat</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Per-call overrides of the instance defaults.</p></li>
+<li><p><strong>encryption_algorithm</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#cryptography.hazmat.primitives.serialization.KeySerializationEncryption" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySerializationEncryption</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Per-call overrides of the instance defaults.</p></li>
+<li><p><strong>is_add_uuid</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), a UUID subdirectory is inserted.</p></li>
+<li><p><strong>is_overwrite</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code>, replace an existing file; otherwise raise
 <code class="docutils literal notranslate"><span class="pre">FileAlreadyExists</span></code>.</p></li>
 </ul>
 </dd>
@@ -513,7 +498,7 @@ Ignored when <em>is_add_uuid</em> is <code class="docutils literal notranslate">
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(path_to_written_file,</span> <span class="pre">uuid_used)</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[Path, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)">str</a> | None]</p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>]</span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
@@ -646,7 +631,7 @@ Ignored when <em>is_add_uuid</em> is <code class="docutils literal notranslate">
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

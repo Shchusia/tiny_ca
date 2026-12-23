@@ -30,3 +30,4 @@ Submodules
    tiny_ca.exc
    tiny_ca.settings
    tiny_ca.signing
+   tiny_ca.ssh

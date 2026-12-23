@@ -4,9 +4,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 --><title>Index - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 --><title>Index - tiny_ca 2.0.0 documentation</title>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -159,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -180,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -193,11 +194,13 @@
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/exceptions.html">Exceptions</a></li>
@@ -285,13 +288,15 @@
 </li>
           <li><a href="modules/tiny_ca.html#tiny_ca.CertificateRecord.__init__">(tiny_ca.CertificateRecord method)</a>
 </li>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.__init__">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.__init__">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.__init__">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.DatabaseManager.__init__">(tiny_ca.db.async_db_manager.DatabaseManager method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager.__init__">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager.__init__">(tiny_ca.db.async_db_manager.DatabaseManager method)</a>
 </li>
           <li><a href="modules/tiny_ca.db.html#tiny_ca.db.CertificateRecord.__init__">(tiny_ca.db.CertificateRecord method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.models.CertificateRecord.__init__">(tiny_ca.db.models.CertificateRecord method)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord.__init__">[1]</a>
+</li>
+          <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.__init__">(tiny_ca.db.models.SSHCertificateRecord method)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.__init__">[1]</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.sync_db_manager.DatabaseManager.__init__">(tiny_ca.db.sync_db_manager.DatabaseManager method)</a>, <a href="modules/tiny_ca.db.sync_db_manager.html#tiny_ca.db.sync_db_manager.DatabaseManager.__init__">[1]</a>
 </li>
@@ -320,6 +325,8 @@
           <li><a href="modules/exceptions.html#tiny_ca.exc.InvalidPathError.__init__">(tiny_ca.exc.InvalidPathError method)</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.InvalidPathError.__init__">[1]</a>
 </li>
           <li><a href="modules/exceptions.html#tiny_ca.exc.InvalidRangeTimeCertificate.__init__">(tiny_ca.exc.InvalidRangeTimeCertificate method)</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.InvalidRangeTimeCertificate.__init__">[1]</a>
+</li>
+          <li><a href="modules/exceptions.html#tiny_ca.exc.InvalidSSHKeyError.__init__">(tiny_ca.exc.InvalidSSHKeyError method)</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.InvalidSSHKeyError.__init__">[1]</a>
 </li>
           <li><a href="modules/exceptions.html#tiny_ca.exc.IsNotFile.__init__">(tiny_ca.exc.IsNotFile method)</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.IsNotFile.__init__">[1]</a>
 </li>
@@ -400,7 +407,7 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/managers.html#tiny_ca.managers.async_lifecycle_manager.AsyncCertLifecycleManager">AsyncCertLifecycleManager (class in tiny_ca.managers.async_lifecycle_manager)</a>, <a href="modules/tiny_ca.managers.async_lifecycle_manager.html#tiny_ca.managers.async_lifecycle_manager.AsyncCertLifecycleManager">[1]</a>
 </li>
-        <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler">AsyncDBHandler (class in tiny_ca.db.async_db_manager)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler">[1]</a>
+        <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler">AsyncDBHandler (class in tiny_ca.db.async_db_manager)</a>
 </li>
         <li><a href="modules/storage.html#tiny_ca.storage.async_local_storage.AsyncLocalStorage">AsyncLocalStorage (class in tiny_ca.storage.async_local_storage)</a>, <a href="modules/tiny_ca.storage.async_local_storage.html#tiny_ca.storage.async_local_storage.AsyncLocalStorage">[1]</a>
 </li>
@@ -506,6 +513,8 @@
           <li><a href="modules/tiny_ca.html#tiny_ca.CertificateFactory.build_self_signed_ca_with_signer">(tiny_ca.CertificateFactory static method)</a>
 </li>
         </ul></li>
+        <li><a href="modules/tiny_ca.db.utils.html#tiny_ca.db.utils.build_ssh_record">build_ssh_record() (in module tiny_ca.db.utils)</a>
+</li>
     </ul></td>
   </tr></table>
 </section>
@@ -619,6 +628,8 @@
 </li>
         </ul></li>
         <li><a href="modules/managers.html#tiny_ca.managers.sync_lifecycle_manager.cert_type_from_record">cert_type_from_record() (in module tiny_ca.managers.sync_lifecycle_manager)</a>, <a href="modules/tiny_ca.managers.sync_lifecycle_manager.html#tiny_ca.managers.sync_lifecycle_manager.cert_type_from_record">[1]</a>
+</li>
+        <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.certificate">certificate (tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.certificate">[1]</a>
 </li>
         <li><a href="modules/tiny_ca.db.utils.html#tiny_ca.db.utils.certificate_common_name">certificate_common_name() (in module tiny_ca.db.utils)</a>
 </li>
@@ -816,7 +827,7 @@
   <h2>D</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="modules/db.html#tiny_ca.db.async_db_manager.DatabaseManager">DatabaseManager (class in tiny_ca.db.async_db_manager)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager">[1]</a>
+        <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager">DatabaseManager (class in tiny_ca.db.async_db_manager)</a>
 
         <ul>
           <li><a href="modules/db.html#tiny_ca.db.sync_db_manager.DatabaseManager">(class in tiny_ca.db.sync_db_manager)</a>, <a href="modules/tiny_ca.db.sync_db_manager.html#tiny_ca.db.sync_db_manager.DatabaseManager">[1]</a>
@@ -842,10 +853,12 @@
 </li>
         <li><a href="modules/tiny_ca.const.html#tiny_ca.const.DEFAULT_RSA_KEY_SIZE">DEFAULT_RSA_KEY_SIZE (in module tiny_ca.const)</a>
 </li>
+        <li><a href="modules/tiny_ca.ssh.html#tiny_ca.ssh.DEFAULT_SSH_EXTENSIONS">DEFAULT_SSH_EXTENSIONS (in module tiny_ca.ssh)</a>
+</li>
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.delete_by_uuid">delete_by_uuid() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.delete_by_uuid">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.delete_by_uuid">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.delete_by_uuid">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.delete_by_uuid">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.delete_by_uuid">[1]</a>
 </li>
@@ -1051,7 +1064,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.get_by_name">get_by_name() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_by_name">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_by_name">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_by_name">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.get_by_name">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.get_by_name">[1]</a>
 </li>
@@ -1067,7 +1080,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.get_by_serial">get_by_serial() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_by_serial">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_by_serial">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_by_serial">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.get_by_serial">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.get_by_serial">[1]</a>
 </li>
@@ -1107,7 +1120,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.get_expiring">get_expiring() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_expiring">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_expiring">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_expiring">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.get_expiring">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.get_expiring">[1]</a>
 </li>
@@ -1131,7 +1144,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.get_revoked_certificates">get_revoked_certificates() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_revoked_certificates">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_revoked_certificates">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.get_revoked_certificates">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.get_revoked_certificates">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.get_revoked_certificates">[1]</a>
 </li>
@@ -1146,7 +1159,7 @@
         </ul></li>
         <li><a href="modules/tiny_ca.utils.serial_generator.html#tiny_ca.utils.serial_generator.SerialGenerator.get_serial_by_name">get_serial_by_name() (tiny_ca.utils.serial_generator.SerialGenerator method)</a>, <a href="modules/utils.html#tiny_ca.utils.serial_generator.SerialGenerator.get_serial_by_name">[1]</a>
 </li>
-        <li><a href="modules/db.html#tiny_ca.db.async_db_manager.DatabaseManager.get_session">get_session() (tiny_ca.db.async_db_manager.DatabaseManager method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager.get_session">[1]</a>
+        <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager.get_session">get_session() (tiny_ca.db.async_db_manager.DatabaseManager method)</a>
 </li>
     </ul></td>
   </tr></table>
@@ -1187,8 +1200,10 @@
 </li>
           <li><a href="modules/db.html#tiny_ca.db.models.CertificateRecord.id">(tiny_ca.db.models.CertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord.id">[1]</a>
 </li>
+          <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.id">(tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.id">[1]</a>
+</li>
         </ul></li>
-        <li><a href="modules/db.html#tiny_ca.db.async_db_manager.DatabaseManager.init_db">init_db() (tiny_ca.db.async_db_manager.DatabaseManager method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager.init_db">[1]</a>
+        <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.DatabaseManager.init_db">init_db() (tiny_ca.db.async_db_manager.DatabaseManager method)</a>
 </li>
         <li><a href="modules/tiny_ca.ca_factory.html#tiny_ca.ca_factory.CertificateFactory.inspect_certificate">inspect_certificate() (tiny_ca.ca_factory.CertificateFactory static method)</a>
 
@@ -1214,6 +1229,8 @@
 </li>
         <li><a href="modules/exceptions.html#tiny_ca.exc.InvalidRangeTimeCertificate">InvalidRangeTimeCertificate</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.InvalidRangeTimeCertificate">[1]</a>
 </li>
+        <li><a href="modules/exceptions.html#tiny_ca.exc.InvalidSSHKeyError">InvalidSSHKeyError</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.InvalidSSHKeyError">[1]</a>
+</li>
         <li><a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateDetails.is_ca">is_ca (tiny_ca.models.certificate.CertificateDetails attribute)</a>
 </li>
         <li><a href="modules/tiny_ca.html#id3">is_client_cert (tiny_ca.ClientConfig attribute)</a>, <a href="modules/tiny_ca.html#tiny_ca.ClientConfig.is_client_cert">[1]</a>
@@ -1226,10 +1243,10 @@
         </ul></li>
         <li><a href="modules/tiny_ca.db.utils.html#tiny_ca.db.utils.is_listed_in_crl">is_listed_in_crl() (in module tiny_ca.db.utils)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.db.utils.html#tiny_ca.db.utils.is_revoked">is_revoked() (in module tiny_ca.db.utils)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.html#id4">is_server_cert (tiny_ca.ClientConfig attribute)</a>, <a href="modules/tiny_ca.html#tiny_ca.ClientConfig.is_server_cert">[1]</a>
 
         <ul>
@@ -1280,6 +1297,14 @@
           <li><a href="modules/managers.html#tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager.issue_intermediate_ca">(tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager method)</a>, <a href="modules/tiny_ca.managers.sync_lifecycle_manager.html#tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager.issue_intermediate_ca">[1]</a>
 </li>
         </ul></li>
+        <li><a href="modules/managers.html#tiny_ca.managers.async_lifecycle_manager.AsyncCertLifecycleManager.issue_ssh_certificate">issue_ssh_certificate() (tiny_ca.managers.async_lifecycle_manager.AsyncCertLifecycleManager method)</a>, <a href="modules/tiny_ca.managers.async_lifecycle_manager.html#tiny_ca.managers.async_lifecycle_manager.AsyncCertLifecycleManager.issue_ssh_certificate">[1]</a>
+
+        <ul>
+          <li><a href="modules/tiny_ca.managers.html#tiny_ca.managers.CertLifecycleManager.issue_ssh_certificate">(tiny_ca.managers.CertLifecycleManager method)</a>
+</li>
+          <li><a href="modules/managers.html#tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager.issue_ssh_certificate">(tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager method)</a>, <a href="modules/tiny_ca.managers.sync_lifecycle_manager.html#tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager.issue_ssh_certificate">[1]</a>
+</li>
+        </ul></li>
         <li><a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateDetails.issuer_cn">issuer_cn (tiny_ca.models.certificate.CertificateDetails attribute)</a>
 </li>
         <li><a href="modules/tiny_ca.ca_factory.utils.name_constraints.html#tiny_ca.ca_factory.utils.name_constraints.issuer_name_constraints">issuer_name_constraints() (in module tiny_ca.ca_factory.utils.name_constraints)</a>
@@ -1293,6 +1318,8 @@
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.models.certificate.html#id1">key_algorithm (tiny_ca.models.certificate.BaseCertificateConfig attribute)</a>, <a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.BaseCertificateConfig.key_algorithm">[1]</a>
+</li>
+        <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.key_id">key_id (tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.key_id">[1]</a>
 </li>
         <li><a href="modules/tiny_ca.html#tiny_ca.ClientConfig.key_size">key_size (tiny_ca.ClientConfig attribute)</a>
 
@@ -1339,7 +1366,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.list_all">list_all() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.list_all">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.list_all">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.list_all">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.list_all">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.list_all">[1]</a>
 </li>
@@ -1460,7 +1487,7 @@
 </li>
           <li><a href="modules/tiny_ca.db.html#module-tiny_ca.db">tiny_ca.db</a>
 </li>
-          <li><a href="modules/db.html#module-tiny_ca.db.async_db_manager">tiny_ca.db.async_db_manager</a>, <a href="modules/tiny_ca.db.async_db_manager.html#module-tiny_ca.db.async_db_manager">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#module-tiny_ca.db.async_db_manager">tiny_ca.db.async_db_manager</a>
 </li>
           <li><a href="modules/db.html#module-tiny_ca.db.base_db">tiny_ca.db.base_db</a>, <a href="modules/tiny_ca.db.base_db.html#module-tiny_ca.db.base_db">[1]</a>
 </li>
@@ -1487,6 +1514,8 @@
           <li><a href="modules/tiny_ca.settings.html#module-tiny_ca.settings">tiny_ca.settings</a>
 </li>
           <li><a href="modules/tiny_ca.signing.html#module-tiny_ca.signing">tiny_ca.signing</a>
+</li>
+          <li><a href="modules/tiny_ca.ssh.html#module-tiny_ca.ssh">tiny_ca.ssh</a>
 </li>
           <li><a href="modules/tiny_ca.storage.html#module-tiny_ca.storage">tiny_ca.storage</a>
 </li>
@@ -1568,6 +1597,8 @@
 </li>
           <li><a href="modules/db.html#tiny_ca.db.models.CertificateRecord.not_valid_after">(tiny_ca.db.models.CertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord.not_valid_after">[1]</a>
 </li>
+          <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.not_valid_after">(tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.not_valid_after">[1]</a>
+</li>
           <li><a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateDetails.not_valid_after">(tiny_ca.models.certificate.CertificateDetails attribute)</a>
 </li>
         </ul></li>
@@ -1577,6 +1608,8 @@
           <li><a href="modules/tiny_ca.db.html#tiny_ca.db.CertificateRecord.not_valid_before">(tiny_ca.db.CertificateRecord attribute)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.models.CertificateRecord.not_valid_before">(tiny_ca.db.models.CertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord.not_valid_before">[1]</a>
+</li>
+          <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.not_valid_before">(tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.not_valid_before">[1]</a>
 </li>
           <li><a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateDetails.not_valid_before">(tiny_ca.models.certificate.CertificateDetails attribute)</a>
 </li>
@@ -1665,14 +1698,16 @@
           <li><a href="modules/tiny_ca.html#tiny_ca.NameConstraintsConfig.permitted_ip">(tiny_ca.NameConstraintsConfig attribute)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.html#tiny_ca.Pkcs11Signer">Pkcs11Signer (class in tiny_ca)</a>
 
         <ul>
           <li><a href="modules/tiny_ca.signing.html#tiny_ca.signing.Pkcs11Signer">(class in tiny_ca.signing)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.principals">principals (tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.principals">[1]</a>
+</li>
         <li><a href="modules/storage.html#tiny_ca.storage.const.PRIVATE_FILE_MODE">PRIVATE_FILE_MODE (in module tiny_ca.storage.const)</a>, <a href="modules/tiny_ca.storage.const.html#tiny_ca.storage.const.PRIVATE_FILE_MODE">[1]</a>
 </li>
         <li><a href="modules/tiny_ca.utils.keys.html#tiny_ca.utils.keys.PRIVATE_KEY_TYPES">PRIVATE_KEY_TYPES (in module tiny_ca.utils.keys)</a>
@@ -1742,7 +1777,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.register_cert_in_db">register_cert_in_db() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.register_cert_in_db">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.register_cert_in_db">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.register_cert_in_db">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.register_cert_in_db">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.register_cert_in_db">[1]</a>
 </li>
@@ -1753,6 +1788,22 @@
           <li><a href="modules/tiny_ca.db.html#tiny_ca.db.SyncDBHandler.register_cert_in_db">(tiny_ca.db.SyncDBHandler method)</a>
 </li>
           <li><a href="modules/tiny_ca.html#tiny_ca.SyncDBHandler.register_cert_in_db">(tiny_ca.SyncDBHandler method)</a>
+</li>
+        </ul></li>
+        <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.register_ssh_cert">register_ssh_cert() (tiny_ca.BaseDB method)</a>
+
+        <ul>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.register_ssh_cert">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
+</li>
+          <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.register_ssh_cert">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.register_ssh_cert">[1]</a>
+</li>
+          <li><a href="modules/tiny_ca.db.html#tiny_ca.db.BaseDB.register_ssh_cert">(tiny_ca.db.BaseDB method)</a>
+</li>
+          <li><a href="modules/db.html#tiny_ca.db.sync_db_manager.SyncDBHandler.register_ssh_cert">(tiny_ca.db.sync_db_manager.SyncDBHandler method)</a>, <a href="modules/tiny_ca.db.sync_db_manager.html#tiny_ca.db.sync_db_manager.SyncDBHandler.register_ssh_cert">[1]</a>
+</li>
+          <li><a href="modules/tiny_ca.db.html#tiny_ca.db.SyncDBHandler.register_ssh_cert">(tiny_ca.db.SyncDBHandler method)</a>
+</li>
+          <li><a href="modules/tiny_ca.html#tiny_ca.SyncDBHandler.register_ssh_cert">(tiny_ca.SyncDBHandler method)</a>
 </li>
         </ul></li>
         <li><a href="modules/tiny_ca.ca_factory.html#tiny_ca.ca_factory.CertificateFactory.renew_certificate">renew_certificate() (tiny_ca.ca_factory.CertificateFactory method)</a>
@@ -1769,6 +1820,8 @@
           <li><a href="modules/managers.html#tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager.renew_certificate">(tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager method)</a>, <a href="modules/tiny_ca.managers.sync_lifecycle_manager.html#tiny_ca.managers.sync_lifecycle_manager.CertLifecycleManager.renew_certificate">[1]</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.html#tiny_ca.CertificateRecord.revocation_date">revocation_date (tiny_ca.CertificateRecord attribute)</a>
 
         <ul>
@@ -1777,8 +1830,6 @@
           <li><a href="modules/db.html#tiny_ca.db.models.CertificateRecord.revocation_date">(tiny_ca.db.models.CertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord.revocation_date">[1]</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.html#tiny_ca.CertificateRecord.revocation_reason">revocation_reason (tiny_ca.CertificateRecord attribute)</a>
 
         <ul>
@@ -1790,7 +1841,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.revoke_certificate">revoke_certificate() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.revoke_certificate">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.revoke_certificate">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.revoke_certificate">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.revoke_certificate">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.revoke_certificate">[1]</a>
 </li>
@@ -1892,6 +1943,8 @@
 </li>
           <li><a href="modules/db.html#tiny_ca.db.models.CertificateRecord.serial_number">(tiny_ca.db.models.CertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord.serial_number">[1]</a>
 </li>
+          <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord.serial_number">(tiny_ca.db.models.SSHCertificateRecord attribute)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord.serial_number">[1]</a>
+</li>
           <li><a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateDetails.serial_number">(tiny_ca.models.certificate.CertificateDetails attribute)</a>
 </li>
         </ul></li>
@@ -1915,14 +1968,14 @@
           <li><a href="modules/tiny_ca.utils.serial_generator.html#tiny_ca.utils.serial_generator.SerialWithEncoding">(class in tiny_ca.utils.serial_generator)</a>, <a href="modules/utils.html#tiny_ca.utils.serial_generator.SerialWithEncoding">[1]</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/tiny_ca.html#tiny_ca.CertType.SERVICE">SERVICE (tiny_ca.CertType attribute)</a>
 
         <ul>
           <li><a href="modules/tiny_ca.const.html#tiny_ca.const.CertType.SERVICE">(tiny_ca.const.CertType attribute)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="modules/db.html#tiny_ca.db.sync_db_manager.DatabaseManager.session">session() (tiny_ca.db.sync_db_manager.DatabaseManager method)</a>, <a href="modules/tiny_ca.db.sync_db_manager.html#tiny_ca.db.sync_db_manager.DatabaseManager.session">[1]</a>
 </li>
         <li><a href="modules/tiny_ca.html#tiny_ca.CASigner.sign">sign() (tiny_ca.CASigner method)</a>
@@ -1943,6 +1996,12 @@
 </li>
         <li><a href="modules/tiny_ca.signing.html#tiny_ca.signing.sign_bytes">sign_bytes() (in module tiny_ca.signing)</a>
 </li>
+        <li><a href="modules/tiny_ca.html#tiny_ca.sign_ssh_user_certificate">sign_ssh_user_certificate() (in module tiny_ca)</a>
+
+        <ul>
+          <li><a href="modules/tiny_ca.ssh.html#tiny_ca.ssh.sign_ssh_user_certificate">(in module tiny_ca.ssh)</a>
+</li>
+        </ul></li>
         <li><a href="modules/tiny_ca.html#tiny_ca.SignerCALoader">SignerCALoader (class in tiny_ca)</a>
 
         <ul>
@@ -1956,6 +2015,16 @@
         <li><a href="modules/exceptions.html#tiny_ca.exc.SignerError">SignerError</a>, <a href="modules/tiny_ca.exc.html#tiny_ca.exc.SignerError">[1]</a>
 </li>
         <li><a href="modules/tiny_ca.utils.keys.html#tiny_ca.utils.keys.signing_hash">signing_hash() (in module tiny_ca.utils.keys)</a>
+</li>
+        <li><a href="modules/tiny_ca.ssh.html#tiny_ca.ssh.ssh_certificate_fields">ssh_certificate_fields() (in module tiny_ca.ssh)</a>
+</li>
+        <li><a href="modules/tiny_ca.html#tiny_ca.ssh_public_key">ssh_public_key() (in module tiny_ca)</a>
+
+        <ul>
+          <li><a href="modules/tiny_ca.ssh.html#tiny_ca.ssh.ssh_public_key">(in module tiny_ca.ssh)</a>
+</li>
+        </ul></li>
+        <li><a href="modules/db.html#tiny_ca.db.models.SSHCertificateRecord">SSHCertificateRecord (class in tiny_ca.db.models)</a>, <a href="modules/tiny_ca.db.models.html#tiny_ca.db.models.SSHCertificateRecord">[1]</a>
 </li>
         <li><a href="modules/tiny_ca.models.certificate.html#id10">state (tiny_ca.models.certificate.CertificateInfo attribute)</a>, <a href="modules/tiny_ca.models.certificate.html#tiny_ca.models.certificate.CertificateInfo.state">[1]</a>
 </li>
@@ -2088,7 +2157,7 @@
     tiny_ca.db.async_db_manager
 
         <ul>
-          <li><a href="modules/db.html#module-tiny_ca.db.async_db_manager">module</a>, <a href="modules/tiny_ca.db.async_db_manager.html#module-tiny_ca.db.async_db_manager">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#module-tiny_ca.db.async_db_manager">module</a>
 </li>
         </ul></li>
         <li>
@@ -2119,8 +2188,6 @@
           <li><a href="modules/db.html#module-tiny_ca.db.sync_db_manager">module</a>, <a href="modules/tiny_ca.db.sync_db_manager.html#module-tiny_ca.db.sync_db_manager">[1]</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     tiny_ca.db.utils
 
@@ -2128,6 +2195,8 @@
           <li><a href="modules/tiny_ca.db.utils.html#module-tiny_ca.db.utils">module</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     tiny_ca.exc
 
@@ -2182,6 +2251,13 @@
 
         <ul>
           <li><a href="modules/tiny_ca.signing.html#module-tiny_ca.signing">module</a>
+</li>
+        </ul></li>
+        <li>
+    tiny_ca.ssh
+
+        <ul>
+          <li><a href="modules/tiny_ca.ssh.html#module-tiny_ca.ssh">module</a>
 </li>
         </ul></li>
         <li>
@@ -2271,7 +2347,7 @@
         <li><a href="modules/tiny_ca.html#tiny_ca.BaseDB.update_status_expired">update_status_expired() (tiny_ca.BaseDB method)</a>
 
         <ul>
-          <li><a href="modules/db.html#tiny_ca.db.async_db_manager.AsyncDBHandler.update_status_expired">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>, <a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.update_status_expired">[1]</a>
+          <li><a href="modules/tiny_ca.db.async_db_manager.html#tiny_ca.db.async_db_manager.AsyncDBHandler.update_status_expired">(tiny_ca.db.async_db_manager.AsyncDBHandler method)</a>
 </li>
           <li><a href="modules/db.html#tiny_ca.db.base_db.BaseDB.update_status_expired">(tiny_ca.db.base_db.BaseDB method)</a>, <a href="modules/tiny_ca.db.base_db.html#tiny_ca.db.base_db.BaseDB.update_status_expired">[1]</a>
 </li>
@@ -2466,7 +2542,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=8d563738"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

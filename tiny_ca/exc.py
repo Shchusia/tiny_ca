@@ -164,3 +164,11 @@ class AuditLogError(CryptoException):
     def __init__(self, message: str) -> None:
         super().__init__(message)
         self.message = message
+
+
+class InvalidSSHKeyError(CryptoException, ValueError):
+    """Raised when an SSH public key is malformed, too weak or unsupported."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.message = message

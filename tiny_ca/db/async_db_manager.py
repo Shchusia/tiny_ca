@@ -12,6 +12,7 @@ from logging import Logger
 from typing import Any
 
 from cryptography import x509
+from cryptography.hazmat.primitives.serialization import SSHCertificate
 from sqlalchemy import asc, delete, desc, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
@@ -22,7 +23,7 @@ from ..settings import DEFAULT_LOGGER
 from .base_db import BaseDB
 from .const import CertificateStatus, RevokeStatus
 from .models import Base, CertificateRecord
-from .utils import build_record, utc_now_naive
+from .utils import build_record, build_ssh_record, utc_now_naive
 
 
 class DatabaseManager:
@@ -179,6 +180,31 @@ class AsyncDBHandler(BaseDB):
                 self._logger.error(
                     "register_cert_in_db failed (serial=%s): %s",
                     cert.serial_number,
+                    exc,
+                    exc_info=True,
+                )
+                return False
+
+    async def register_ssh_cert(self, cert: SSHCertificate) -> bool:  # type: ignore[override]
+        """
+        Persist a newly issued OpenSSH certificate.
+
+        Returns
+        -------
+        bool
+            ``True`` on commit, ``False`` on rollback (logged).  Callers must
+            check the result.
+        """
+        async with self._db.get_session() as session:
+            try:
+                session.add(build_ssh_record(cert))
+                await session.commit()
+                return True
+            except Exception as exc:
+                await session.rollback()
+                self._logger.error(
+                    "register_ssh_cert failed (serial=%s): %s",
+                    cert.serial,
                     exc,
                     exc_info=True,
                 )

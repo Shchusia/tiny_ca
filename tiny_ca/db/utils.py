@@ -10,12 +10,13 @@ import datetime
 
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.serialization import SSHCertificate
 from cryptography.x509.oid import NameOID
 
 from tiny_ca.const import CertType
 
 from .const import CertificateStatus
-from .models import CertificateRecord
+from .models import CertificateRecord, SSHCertificateRecord
 
 
 def utc_naive(value: datetime.datetime) -> datetime.datetime:
@@ -64,6 +65,22 @@ def build_record(
         status=CertificateStatus.VALID,
         key_type=key_type.value,
         uuid=uuid,
+    )
+
+
+def build_ssh_record(cert: SSHCertificate) -> SSHCertificateRecord:
+    """Create an ``SSHCertificateRecord`` for a freshly issued certificate."""
+    return SSHCertificateRecord(
+        serial_number=str(cert.serial),
+        key_id=cert.key_id.decode(),
+        principals=",".join(p.decode() for p in cert.valid_principals),
+        not_valid_before=utc_naive(
+            datetime.datetime.fromtimestamp(cert.valid_after, datetime.UTC)
+        ),
+        not_valid_after=utc_naive(
+            datetime.datetime.fromtimestamp(cert.valid_before, datetime.UTC)
+        ),
+        certificate=cert.public_bytes().decode(),
     )
 
 

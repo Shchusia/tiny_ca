@@ -7,6 +7,33 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [2.0.0] — 2026-12-23
+
+### Added
+
+- **OpenSSH user certificates.** New `tiny_ca.ssh` module:
+  - `sign_ssh_user_certificate(ca_key, public_key, principals=, key_id=,
+    ttl=, extensions=)` signs a user's public key; `ssh_public_key(ca_key)`
+    returns the line for `TrustedUserCAKeys`.
+  - `issue_ssh_certificate(...)` on both managers also registers the
+    certificate in the new `ssh_certificates` table and writes an
+    `ssh_certificate.issued` audit entry.
+  - Empty principals (which OpenSSH treats as "any user"), RSA keys below
+    2048 bits, DSA and hardware-backed `sk-*` keys are rejected (`InvalidSSHKeyError` for keys).
+- `BaseDB.register_ssh_cert`. It is not abstract: existing custom adapters
+  keep working and raise `NotImplementedError` only for SSH.
+
+### Upgrade notes
+
+- `create_all` / `init_db()` create the `ssh_certificates` table.  If you
+  manage the schema with Alembic, add a migration for it.
+
+### Not supported yet
+
+- SSH host certificates, key revocation lists (KRL) and SSH CA keys in an HSM.
+
+---
+
 ## [1.0.0] — 2026-11-09
 
 First stable release.  It hardens the library for high-assurance deployments:

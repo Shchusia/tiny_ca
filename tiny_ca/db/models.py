@@ -8,6 +8,7 @@ Module-level contents
                          certificate row.
 ``CertificateRecord``  — ORM-mapped table that stores all metadata for issued,
                          revoked, and expired certificates.
+``SSHCertificateRecord`` — ORM-mapped table of issued OpenSSH certificates.
 
 Design notes
 ------------
@@ -143,4 +144,42 @@ class CertificateRecord(Base):  # type: ignore
         String,
         unique=True,
         comment="Filesystem folder UUID linking this record to its storage artefacts.",
+    )
+
+
+class SSHCertificateRecord(Base):  # type: ignore
+    """
+    ORM model for an issued OpenSSH certificate (``ssh_certificates`` table).
+
+    Kept apart from ``CertificateRecord`` because every row there may become
+    an X.509 CRL entry.
+    """
+
+    __tablename__ = "ssh_certificates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    serial_number: Mapped[str] = mapped_column(
+        String,
+        unique=True,
+        nullable=False,
+        index=True,
+        comment="OpenSSH certificate serial as a decimal string.",
+    )
+    key_id: Mapped[str] = mapped_column(
+        String, nullable=False, comment="Identity the certificate was issued to."
+    )
+    principals: Mapped[str] = mapped_column(
+        String, nullable=False, comment="Comma-separated login names."
+    )
+    not_valid_before: Mapped[datetime] = mapped_column(
+        DateTime, nullable=False, comment="Start of the validity window (UTC)."
+    )
+    not_valid_after: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        index=True,
+        comment="End of the validity window (UTC).",
+    )
+    certificate: Mapped[str] = mapped_column(
+        String, nullable=False, comment="Certificate as an OpenSSH line."
     )

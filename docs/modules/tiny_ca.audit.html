@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca.audit module - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca.audit module - tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,11 +196,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
@@ -281,13 +284,13 @@ the middle of a write leaves an unterminated last line; the next
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>Path</em>) – Log file (JSON Lines).  Created with mode <code class="docutils literal notranslate"><span class="pre">0640</span></code> if missing.</p></li>
-<li><p><strong>signer</strong> (<a class="reference internal" href="tiny_ca.utils.keys.html#tiny_ca.utils.keys.PrivateKey" title="tiny_ca.utils.keys.PrivateKey"><em>PrivateKey</em></a><em> | </em><a class="reference internal" href="tiny_ca.html#tiny_ca.CASigner" title="tiny_ca.CASigner"><em>CASigner</em></a><em> | </em><em>None</em>) – Key used to sign every entry.  Use a dedicated audit key (or a key
+<li><p><strong>path</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></a></span>) – Log file (JSON Lines).  Created with mode <code class="docutils literal notranslate"><span class="pre">0640</span></code> if missing.</p></li>
+<li><p><strong>signer</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePrivateKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PrivateKey</span></code></a> | <a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.CASigner" title="tiny_ca.signing.CASigner"><code class="xref py py-class docutils literal notranslate"><span class="pre">CASigner</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Key used to sign every entry.  Use a dedicated audit key (or a key
 on an HSM via <a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.Pkcs11Signer" title="tiny_ca.signing.Pkcs11Signer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pkcs11Signer</span></code></a>), not the CA
 key.  <code class="docutils literal notranslate"><span class="pre">None</span></code> keeps the hash chain but adds no signatures.</p></li>
-<li><p><strong>actor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Who performs the operations (operator, service account).  Defaults
+<li><p><strong>actor</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Who performs the operations (operator, service account).  Defaults
 to the OS user name.  Can be overridden per entry.</p></li>
-<li><p><strong>logger</strong> (<em>Logger</em><em> | </em><em>None</em>) – Logger for diagnostics.  Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code>.</p></li>
+<li><p><strong>logger</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Logger for diagnostics.  Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -298,7 +301,7 @@ to the OS user name.  Can be overridden per entry.</p></li>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>)</p></li>
-<li><p><strong>signer</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v51.0.0-dev1)"><em>RSAPrivateKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v51.0.0-dev1)"><em>EllipticCurvePrivateKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v51.0.0-dev1)"><em>Ed25519PrivateKey</em></a><em> | </em><a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.CASigner" title="tiny_ca.signing.CASigner"><em>CASigner</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>signer</strong> (<a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateKey" title="(in Cryptography v52.0.0-dev1)"><em>RSAPrivateKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePrivateKey" title="(in Cryptography v52.0.0-dev1)"><em>EllipticCurvePrivateKey</em></a><em> | </em><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey" title="(in Cryptography v52.0.0-dev1)"><em>Ed25519PrivateKey</em></a><em> | </em><a class="reference internal" href="tiny_ca.signing.html#tiny_ca.signing.CASigner" title="tiny_ca.signing.CASigner"><em>CASigner</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>actor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
 <li><p><strong>logger</strong> (<a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><em>Logger</em></a><em> | </em><em>None</em>)</p></li>
 </ul>
@@ -360,9 +363,9 @@ to the OS user name.  Can be overridden per entry.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>public_key</strong> (<a class="reference internal" href="tiny_ca.utils.keys.html#tiny_ca.utils.keys.PublicKey" title="tiny_ca.utils.keys.PublicKey"><em>PublicKey</em></a><em> | </em><em>x509.Certificate</em><em> | </em><em>None</em>) – When given, every entry must carry a valid signature by the
+<li><p><strong>public_key</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/rsa/#cryptography.hazmat.primitives.asymmetric.rsa.RSAPublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RSAPublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ec/#cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">EllipticCurvePublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/#cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PublicKey" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ed25519PublicKey</span></code></a> | <a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.Certificate" title="(in Cryptography v52.0.0-dev1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Certificate</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – When given, every entry must carry a valid signature by the
 matching private key.</p></li>
-<li><p><strong>expected_head</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Head hash recorded out of band; detects truncation of the tail.</p></li>
+<li><p><strong>expected_head</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Head hash recorded out of band; detects truncation of the tail.</p></li>
 <li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>)</p></li>
 </ul>
 </dd>
@@ -370,7 +373,7 @@ matching private key.</p></li>
 <dd class="field-even"><p>Number of verified entries.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.AuditLogError" title="tiny_ca.exc.AuditLogError"><strong>AuditLogError</strong></a> – On the first broken link, bad hash, missing or invalid signature,
@@ -477,7 +480,7 @@ matching private key.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

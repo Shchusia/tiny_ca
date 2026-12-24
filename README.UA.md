@@ -17,7 +17,7 @@
 ## REST API
 
 > Шукаєте готовий HTTP-сервер на основі **tiny-ca**?
-> Завітайте до **[tiny-ca-gateway](https://github.com/Shchusia/tiny-ca-gateway)** — фреймворк-незалежного REST API адаптера з 23 ендпоінтами для повного циклу роботи з сертифікатами.
+> Завітайте до **[tiny-ca-gateway](https://github.com/Shchusia/tiny-ca-gateway)** — фреймворк-незалежного REST API адаптера з 25 ендпоінтами для повного циклу роботи з сертифікатами та підписання SSH-ключів.
 
 | | |
 |---|---|
@@ -33,7 +33,7 @@ pip install "tiny-ca-gateway[django]"    # Django + Django Ninja
 ```
 
 ```python
-# FastAPI — 23 CA-ендпоінти у 5 рядків
+# FastAPI — 25 CA-ендпоінтів у 5 рядків
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from tiny_ca_gateway.fastapi.lifespan.manager import FastAPILifespanManager
@@ -59,6 +59,7 @@ app.include_router(router, prefix="/api/v1")
 - [Встановлення](#встановлення)
 - [Швидкий старт](#швидкий-старт)
 - [Розгортання з підвищеними вимогами безпеки](#розгортання-з-підвищеними-вимогами-безпеки)
+- [Сертифікати OpenSSH](#сертифікати-openssh)
 - [Повні приклади](#повні-приклади)
 - [Моделі конфігурації](#моделі-конфігурації)
 - [Сховища](#сховища)
@@ -81,6 +82,7 @@ app.include_router(router, prefix="/api/v1")
 |---|---|
 | **Розгортання CA** | Самопідписаний кореневий CA і проміжний (підлеглий) CA з налаштуванням `path_length` |
 | **Видача** | Листові сертифікати з SAN (DNS + IP), EKU (Server/Client Auth), email-атрибутом |
+| **OpenSSH** | Короткоживучі SSH-сертифікати користувачів із реєстром та аудитом (`issue_ssh_certificate`) |
 | **Lifecycle** | Відкликання (RFC 5280), поновлення (той самий ключ), ротація (новий ключ), жорстке видалення |
 | **CRL** | Побудова, підписання та верифікація списків відкликань з налаштуванням терміну |
 | **Інспекція** | Структурований `CertificateDetails` для будь-якого `x509.Certificate` — повністю серіалізовний |
@@ -126,6 +128,8 @@ CertLifecycleManager / AsyncCertLifecycleManager   ← точка входу
         │       ├── CertLifetime                    ← утиліти вікна валідності
         │       ├── CertSerialParser                ← читання серійних номерів
         │       └── SerialWithEncoding              ← кодування/декодування серійних номерів
+        │
+        ├── tiny_ca.ssh                             ← сертифікати OpenSSH (фабрика не потрібна)
         │
         ├── BaseStorage (ABC)
         │       ├── LocalStorage                    ← sync файлова система (UUID-ізоляція)
@@ -474,7 +478,7 @@ count = AuditLog.verify("/var/log/pki/audit.jsonl",
 
 Кожна операція, що змінює стан, додає один JSON-рядок.  Це створення CA,
 видача, ротація, поновлення, співпідписання, видача або сертифікація
-проміжного CA, відкликання (включно з невдалими спробами), видалення,
+проміжного CA, видача SSH-сертифіката, відкликання (включно з невдалими спробами), видалення,
 генерація CRL та експорт PKCS#12.  Кожен рядок містить:
 - порядковий номер, час UTC, актора й подію;
 - серійний номер сертифіката, subject, issuer і відбиток SHA-256;
@@ -498,6 +502,114 @@ count = AuditLog.verify("/var/log/pki/audit.jsonl",
 
 ---
 
+## Сертифікати OpenSSH
+
+SSH CA замінює `authorized_keys`: кожен сервер довіряє одному ключу CA, а
+користувачі входять із сертифікатом, строк дії якого спливає сам.
+SSH-сертифікати — це не X.509, тому `CertificateFactory`, ланцюжок і CRL тут не
+потрібні: достатньо ключа CA та бази даних.
+
+### 1. Створіть окремий ключ CA
+
+```bash
+ssh-keygen -t ed25519 -f ssh_ca -C "ssh user CA"
+```
+
+Не використовуйте ключ CA для X.509: витік одного ключа не повинен
+компрометувати інший.  Ключі PEM теж підходять (`load_pem_private_key`);
+підтримуються RSA, P-256, P-384 та Ed25519.  Для зашифрованого ключа передайте
+`password=`.
+
+### 2. Підпишіть публічний ключ користувача
+
+```python
+from datetime import timedelta
+from pathlib import Path
+
+from cryptography.hazmat.primitives.serialization import load_ssh_private_key
+from tiny_ca import CertLifecycleManager, SyncDBHandler, ssh_public_key
+
+ssh_ca_key = load_ssh_private_key(Path("ssh_ca").read_bytes(), password=None)
+mgr = CertLifecycleManager(db_handler=SyncDBHandler("sqlite:///ca.db"))
+
+cert = mgr.issue_ssh_certificate(
+    ssh_ca_key,
+    Path("id_ed25519.pub").read_text(),
+    principals=["alice"],          # облікові записи на серверах
+    key_id="alice@example.com",    # хто звернувся; видно в журналі sshd
+    ttl=timedelta(hours=8),
+)
+Path("id_ed25519-cert.pub").write_bytes(cert.public_bytes() + b"\n")
+Path("user_ca.pub").write_text(ssh_public_key(ssh_ca_key) + "\n")
+```
+
+`AsyncCertLifecycleManager.issue_ssh_certificate` приймає ті самі аргументи.
+
+> **Авторизація — на вашому боці.**  tiny_ca підписує будь-які передані
+> principals.  Перед викликом перевірте, хто звертається і які облікові записи
+> йому дозволені.
+
+| Аргумент | Значення |
+|---|---|
+| `public_key` | Один рядок OpenSSH (`ssh-ed25519`, `ssh-rsa` від 2048 біт, `ecdsa-sha2-nistp256/384/521`) |
+| `principals` | Імена для входу; щонайменше одне, без пробілів, ком і масок |
+| `key_id` | Хто отримав сертифікат; потрапляє в журнал `sshd` і журнал аудиту |
+| `ttl` | Строк дії від поточного моменту; початок зсунуто на хвилину назад через розбіжність годинників |
+| `extensions` | Типово `("permit-pty",)`.  За потреби додайте `"permit-port-forwarding"`, `"permit-agent-forwarding"`, `"permit-X11-forwarding"` або `"permit-user-rc"` |
+
+Порожній список `principals` відхиляється, бо OpenSSH прийняв би такий
+сертифікат для *будь-якого* облікового запису.  Апаратні ключі `sk-*`, ключі DSA
+та готові сертифікати відхиляються з `InvalidSSHKeyError`.
+
+### 3. Налаштуйте сервери
+
+Скопіюйте `user_ca.pub` на кожен сервер і перезавантажте конфігурацію `sshd`:
+
+```
+# /etc/ssh/sshd_config
+TrustedUserCAKeys /etc/ssh/user_ca.pub
+```
+
+### 4. Увійдіть
+
+```bash
+ssh-keygen -L -f id_ed25519-cert.pub     # principals, строк дії, серійний номер
+ssh -i id_ed25519 alice@server           # сам знаходить id_ed25519-cert.pub
+```
+
+### Реєстр і аудит
+
+Кожен сертифікат зберігається в таблиці `ssh_certificates` (серійний номер, key
+id, principals, строк дії, сам сертифікат).  Якщо зберегти його не вдалося,
+виникає `DBOperationError`, а сертифікат не повертається.  Якщо налаштовано
+`AuditLog`, до журналу додається запис `ssh_certificate.issued`.
+
+`sign_ssh_user_certificate(...)` лише підписує: без бази даних і журналу аудиту.
+
+### Відкликання
+
+tiny_ca поки не створює списків відкликаних ключів (KRL), тому задавайте короткий
+`ttl`.  У разі інциденту візьміть серійний номер із реєстру та скористайтеся
+`ssh-keygen`:
+
+```bash
+sqlite3 ca.db "SELECT serial_number, key_id, not_valid_after FROM ssh_certificates"
+echo "serial: 1234567890" > revoke.txt
+ssh-keygen -k -f revoked.krl -s user_ca.pub revoke.txt    # -u доповнює наявний KRL
+ssh-keygen -Q -f revoked.krl id_ed25519-cert.pub          # → REVOKED
+```
+
+Розішліть файл на сервери й задайте `RevokedKeys /etc/ssh/revoked.krl`.  Якщо
+цього файлу немає або його не можна прочитати, `sshd` відхиляє **всі** входи за
+публічним ключем.
+
+### Поки не підтримується
+
+Сертифікати хостів, створення KRL, обмеження `force-command` /
+`source-address` і ключі SSH CA в HSM (`CASigner`).
+
+---
+
 ## Повні приклади
 
 | Файл | Опис |
@@ -505,11 +617,13 @@ count = AuditLog.verify("/var/log/pki/audit.jsonl",
 | `examples/complete_example.py` | Sync API — повний lifecycle |
 | `examples/acomplete_example.py` | Async API — повний lifecycle |
 | `examples/high_assurance_example.py` | Підписувач у стилі HSM, політики сертифікатів, підлеглий CA з обмеженнями імен, підписаний журнал аудиту |
+| `examples/ssh_example.py` | SSH CA: підпис ключа користувача, реєстр, журнал аудиту, відхилені запити |
 
 ```bash
 python examples/complete_example.py
 python examples/acomplete_example.py
 python examples/high_assurance_example.py
+python examples/ssh_example.py
 ```
 
 ---
@@ -605,6 +719,7 @@ await db._db.init_db()
 | `get_by_serial(serial)` | Отримати запис за серійним номером |
 | `get_by_name(cn)` | Отримати активний VALID-запис за CN |
 | `register_cert_in_db(cert, uuid, key_type)` | Зберегти новий сертифікат |
+| `register_ssh_cert(cert)` | Зберегти сертифікат OpenSSH.  Необов'язковий: типово викидає `NotImplementedError` |
 | `revoke_certificate(serial, reason)` | Позначити як відкликаний (RFC 5280) |
 | `get_revoked_certificates()` | Генератор рядків для побудови CRL |
 | `list_all(status, key_type, limit, offset)` | Пагінований список із фільтрами |
@@ -656,6 +771,7 @@ cert_type, name = SerialWithEncoding.parse(serial)
 | `CertificateRevokedError` | Поновлення / співпідписання відкликаного, видалення відкликаного й ще чинного | Видайте новий сертифікат; зберігайте відкликані записи до їх закінчення |
 | `NameConstraintViolation` | Ім'я поза `NameConstraints` емітента | Використайте дозволене ім'я або інший видавальний CA |
 | `SignerError` | Зовнішній підписувач (HSM / KMS) збій або повернув невірний підпис | Перевірте токен, PIN, мітку ключа та відповідність ключа сертифікату CA |
+| `InvalidSSHKeyError` | Публічний SSH-ключ пошкоджений, заслабкий або непідтримуваного типу | Передайте вміст `id_*.pub`: Ed25519, ECDSA або RSA від 2048 біт |
 | `AuditLogError` | Запис аудиту не вдалося записати або перевірка не пройшла | Розглядайте як інцидент безпеки: операція відбулася, але не записана |
 
 ---
@@ -674,6 +790,14 @@ cert_type, name = SerialWithEncoding.parse(serial)
 зберігають свій алгоритм; дайджест підпису тепер залежить від розміру ключа
 (SHA-384 для RSA ≥ 3072).  Див. «Breaking changes» 1.0.0 у
 [CHANGELOG.md](CHANGELOG.md).
+
+**Чи може CA для X.509 підписувати SSH-сертифікати, а `sshd` — приймати X.509?**
+Ні: ці формати не пов'язані, а стандартний OpenSSH не приймає X.509.
+Використовуйте [`issue_ssh_certificate`](#сертифікати-openssh) з окремим ключем CA.
+
+**Я використовую Alembic. Що змінилося у 2.0?**
+Додайте міграцію для нової таблиці `ssh_certificates`
+(`tiny_ca.db.models.SSHCertificateRecord`).  Наявні таблиці не змінилися.
 
 **Як запланувати регенерацію CRL?**
 ```python
@@ -734,6 +858,7 @@ mgr.factory = CertificateFactory(loader)
 tiny_ca/
 ├── const.py                        # CertType, KeyAlgorithm, безпечні значення / межі
 ├── signing.py                      # CASigner, KeySigner, Pkcs11Signer, sign_builder
+├── ssh.py                          # Сертифікати користувачів OpenSSH
 ├── audit.py                        # AuditLog — підписаний журнал з хеш-ланцюжком
 ├── exc.py                          # всі власні винятки
 ├── settings.py                     # DEFAULT_LOGGER
@@ -748,7 +873,7 @@ tiny_ca/
 │       └── serial.py               # CertSerialParser
 ├── db/
 │   ├── base_db.py                  # BaseDB — 9 абстрактних методів
-│   ├── models.py                   # CertificateRecord ORM-модель
+│   ├── models.py                   # ORM-моделі CertificateRecord, SSHCertificateRecord
 │   ├── const.py                    # RevokeStatus, CertificateStatus
 │   ├── sync_db_manager.py          # SyncDBHandler
 │   └── async_db_manager.py         # AsyncDBHandler
@@ -793,6 +918,9 @@ NATO чи Common Criteria.  Вона спирається на пакет `crypt
 - Журнал аудиту пишеться після завершення операції.  Його хвіст захищений
   лише публікацією head-хешу деінде.  На Windows немає міжпроцесного
   блокування.
+- SSH-сертифікати не можна відкликати засобами tiny-ca (немає KRL), а ключ SSH
+  CA завжди є файлом і не може бути в HSM.  Кому й які principals видати,
+  вирішує код, що викликає бібліотеку.
 - Без HSM ключ CA — це файл.  Тримайте його зашифрованим
   (`base_encryption_algorithm`) на офлайн-хості або хості під суворим
   контролем.

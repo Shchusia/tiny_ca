@@ -36,7 +36,7 @@ DIP : All three collaborators are injected at construction time.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from logging import Logger
 from pathlib import Path
 import re
@@ -44,6 +44,7 @@ from typing import Any
 import warnings
 
 from cryptography import x509
+from cryptography.hazmat.primitives.serialization import SSHCertificate
 
 from tiny_ca import CertificateRecord
 from tiny_ca.audit import AuditLog, certificate_fields, crl_fields
@@ -73,6 +74,11 @@ from tiny_ca.models.certificate import (
     NameConstraintsConfig,
 )
 from tiny_ca.settings import DEFAULT_LOGGER
+from tiny_ca.ssh import (
+    DEFAULT_SSH_EXTENSIONS,
+    sign_ssh_user_certificate,
+    ssh_certificate_fields,
+)
 from tiny_ca.storage import BaseStorage, LocalStorage
 from tiny_ca.storage.const import CryptoObject
 from tiny_ca.utils.keys import PrivateKey, PublicKey
@@ -309,6 +315,54 @@ class CertLifecycleManager:
             replaced=replaced,
             delete_replaced_folder=True,
         )
+
+    # ------------------------------------------------------------------
+    # OpenSSH
+    # ------------------------------------------------------------------
+
+    def issue_ssh_certificate(
+        self,
+        ca_key: PrivateKey,
+        public_key: str,
+        *,
+        principals: Sequence[str],
+        key_id: str,
+        ttl: timedelta,
+        extensions: Sequence[str] = DEFAULT_SSH_EXTENSIONS,
+    ) -> SSHCertificate:
+        """
+        Issue, register and audit an OpenSSH user certificate.
+
+        See :func:`tiny_ca.ssh.sign_ssh_user_certificate` for the parameters.
+        No certificate factory is needed.
+
+        Raises
+        ------
+        DBNotInitedError
+            If no database handler is configured.
+        DBOperationError
+            If the certificate could not be registered; it is not returned.
+        ValueError
+            If any argument is invalid.
+        """
+        self._require_db()
+        cert = sign_ssh_user_certificate(
+            ca_key,
+            public_key,
+            principals=principals,
+            key_id=key_id,
+            ttl=ttl,
+            extensions=extensions,
+        )
+        if not self._db.register_ssh_cert(cert):  # type: ignore[union-attr]
+            raise DBOperationError(
+                "register_ssh_cert", f"certificate serial={cert.serial} was not stored"
+            )
+        self._audit("ssh_certificate.issued", ssh_certificate_fields(cert))
+        self._logger.info(
+            "SSH certificate issued: key_id=%s, serial=%d", key_id, cert.serial
+        )
+        return cert
 
     # ------------------------------------------------------------------
     # Revocation

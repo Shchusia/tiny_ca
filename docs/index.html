@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Installation" href="installation.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="#"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="#"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="#">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,11 +196,13 @@
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules/ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/exceptions.html">Exceptions</a></li>
@@ -266,6 +269,16 @@
 <li class="toctree-l2"><a class="reference internal" href="high_assurance.html#defaults">Defaults</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#create-a-dedicated-ca-key">1. Create a dedicated CA key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#sign-a-user-s-public-key">2. Sign a user’s public key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#configure-the-servers">3. Configure the servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#log-in">4. Log in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#registry-and-audit">Registry and audit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#revocation">Revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ssh.html#not-supported-yet">Not supported yet</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="modules/ca_factory.html">ca_factory</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="modules/ca_factory.html#module-tiny_ca.ca_factory.factory">CertificateFactory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/ca_factory.html#module-tiny_ca.ca_factory.utils.file_loader">CAFileLoader</a></li>
@@ -293,7 +306,7 @@
 <li class="toctree-l2"><a class="reference internal" href="modules/db.html#module-tiny_ca.db.models">ORM Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/db.html#module-tiny_ca.db.const">Constants</a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/db.html#module-tiny_ca.db.sync_db_manager">Synchronous Handler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="modules/db.html#module-tiny_ca.db.async_db_manager">Asynchronous Handler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/db.html#asynchronous-handler">Asynchronous Handler</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="modules/security.html">Signing and Audit</a><ul>
@@ -301,6 +314,7 @@
 <li class="toctree-l2"><a class="reference internal" href="modules/security.html#audit-log">Audit log</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="modules/ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/utils.html">Utilities</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="modules/utils.html#module-tiny_ca.utils.serial_generator">Serial Number Generator</a></li>
 </ul>
@@ -318,6 +332,7 @@
 <li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.FileAlreadyExists"><code class="docutils literal notranslate"><span class="pre">FileAlreadyExists</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.InvalidPathError"><code class="docutils literal notranslate"><span class="pre">InvalidPathError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.InvalidRangeTimeCertificate"><code class="docutils literal notranslate"><span class="pre">InvalidRangeTimeCertificate</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.InvalidSSHKeyError"><code class="docutils literal notranslate"><span class="pre">InvalidSSHKeyError</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.IsNotFile"><code class="docutils literal notranslate"><span class="pre">IsNotFile</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.NameConstraintViolation"><code class="docutils literal notranslate"><span class="pre">NameConstraintViolation</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="modules/exceptions.html#tiny_ca.exc.NotExistCertFile"><code class="docutils literal notranslate"><span class="pre">NotExistCertFile</span></code></a></li>
@@ -370,7 +385,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=8d563738"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

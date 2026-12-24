@@ -30,6 +30,7 @@ import datetime
 from logging import Logger
 
 from cryptography import x509
+from cryptography.hazmat.primitives.serialization import SSHCertificate
 from sqlalchemy import asc, create_engine, delete, desc, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -40,7 +41,7 @@ from tiny_ca.settings import DEFAULT_LOGGER
 from .base_db import BaseDB
 from .const import CertificateStatus, RevokeStatus
 from .models import Base, CertificateRecord
-from .utils import build_record, utc_now_naive
+from .utils import build_record, build_ssh_record, utc_now_naive
 
 # ---------------------------------------------------------------------------
 # SRP: engine and session-factory management
@@ -250,6 +251,33 @@ class SyncDBHandler(BaseDB):
             self._logger.error(
                 "register_cert_in_db failed (serial=%s): %s",
                 cert.serial_number,
+                exc,
+                exc_info=True,
+            )
+            return False
+        finally:
+            session.close()
+
+    def register_ssh_cert(self, cert: SSHCertificate) -> bool:
+        """
+        Persist a newly issued OpenSSH certificate.
+
+        Returns
+        -------
+        bool
+            ``True`` on commit, ``False`` on rollback (logged).  Callers must
+            check the result.
+        """
+        session = self._db.session()
+        try:
+            session.add(build_ssh_record(cert))
+            session.commit()
+            return True
+        except Exception as exc:
+            session.rollback()
+            self._logger.error(
+                "register_ssh_cert failed (serial=%s): %s",
+                cert.serial,
                 exc,
                 exc_info=True,
             )

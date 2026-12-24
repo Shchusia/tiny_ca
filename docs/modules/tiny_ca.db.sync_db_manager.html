@@ -5,10 +5,11 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca.db.sync_db_manager module - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca.db.sync_db_manager module - tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -161,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,11 +196,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="exceptions.html">Exceptions</a></li>
@@ -280,11 +283,11 @@ objects on request.  It performs no queries and contains no domain logic.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>db_url</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – SQLAlchemy database URL.  Supports any SQLAlchemy-compatible backend,
+<li><p><strong>db_url</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – SQLAlchemy database URL.  Supports any SQLAlchemy-compatible backend,
 e.g. <code class="docutils literal notranslate"><span class="pre">&quot;sqlite:///ca.db&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;postgresql+psycopg2://user:pass&#64;host/dbname&quot;</span></code>.
 Default: <code class="docutils literal notranslate"><span class="pre">&quot;sqlite:///ca_repository.db&quot;</span></code>.</p></li>
-<li><p><strong>create_all</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), calls <code class="docutils literal notranslate"><span class="pre">Base.metadata.create_all</span></code> at
+<li><p><strong>create_all</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – When <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), calls <code class="docutils literal notranslate"><span class="pre">Base.metadata.create_all</span></code> at
 construction so the schema is present before the first query.
 Set to <code class="docutils literal notranslate"><span class="pre">False</span></code> when using Alembic or another migration tool that
 manages the schema independently.</p></li>
@@ -330,7 +333,7 @@ session in a <code class="docutils literal notranslate"><span class="pre">finall
 <dd class="field-odd"><p>A new, uncommitted SQLAlchemy ORM session.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>Session</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.sqlalchemy.org/en/20/orm/session_api.html#sqlalchemy.orm.Session" title="(in SQLAlchemy v2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Session</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -355,8 +358,8 @@ partial writes are never visible to other readers.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>db_url</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – SQLAlchemy database URL forwarded to <code class="docutils literal notranslate"><span class="pre">DatabaseManager</span></code>.</p></li>
-<li><p><strong>logger</strong> (<em>Logger</em><em> | </em><em>None</em>) – Logger for operational and diagnostic messages.
+<li><p><strong>db_url</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – SQLAlchemy database URL forwarded to <code class="docutils literal notranslate"><span class="pre">DatabaseManager</span></code>.</p></li>
+<li><p><strong>logger</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Logger for operational and diagnostic messages.
 Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAULT_LOGGER</span></code> when <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
 </dd>
@@ -387,7 +390,7 @@ Falls back to <code class="docutils literal notranslate"><span class="pre">DEFAU
 which are logged).</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>uuid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p>
@@ -406,7 +409,7 @@ version of the library), the most recently inserted one is returned.</p>
 <dd class="field-odd"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.DBOperationError" title="tiny_ca.exc.DBOperationError"><strong>DBOperationError</strong></a> – If the database query fails.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRecord</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></span></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRecord</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>common_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p>
@@ -423,7 +426,7 @@ version of the library), the most recently inserted one is returned.</p>
 <dd class="field-odd"><p>The matching record, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if no record exists for <em>serial</em>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord">CertificateRecord</a> | None</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRecord</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span></p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.DBOperationError" title="tiny_ca.exc.DBOperationError"><strong>DBOperationError</strong></a> – If the database query fails.</p>
@@ -469,7 +472,7 @@ would silently become trusted again.</p>
     empty result in that case.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Generator" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generator</span></code></a>[<a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRecord</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]</span></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Generator" title="(in Python v3.15)"><em>Generator</em></a>[<a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord"><em>CertificateRecord</em></a>, None, None]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -483,7 +486,7 @@ would silently become trusted again.</p>
 <dd class="field-odd"><p>Records ordered by <code class="docutils literal notranslate"><span class="pre">id</span></code> descending.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)">list</a>[<a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord">CertificateRecord</a>]</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="tiny_ca.db.models.html#tiny_ca.db.models.CertificateRecord" title="tiny_ca.db.models.CertificateRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">CertificateRecord</span></code></a>]</span></p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.DBOperationError" title="tiny_ca.exc.DBOperationError"><strong>DBOperationError</strong></a> – If the query fails.</p>
@@ -514,7 +517,7 @@ check the result — <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">DBOperationError</span></code> on <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -522,6 +525,24 @@ check the result — <code class="docutils literal notranslate"><span class="pre
 <li><p><strong>uuid</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>)</p></li>
 <li><p><strong>key_type</strong> (<a class="reference internal" href="tiny_ca.const.html#tiny_ca.const.CertType" title="tiny_ca.const.CertType"><em>CertType</em></a>)</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tiny_ca.db.sync_db_manager.SyncDBHandler.register_ssh_cert">
+<span class="sig-name descname"><span class="pre">register_ssh_cert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cert</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tiny_ca/db/sync_db_manager.html#SyncDBHandler.register_ssh_cert"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.register_ssh_cert" title="Link to this definition">¶</a></dt>
+<dd><p>Persist a newly issued OpenSSH certificate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> on commit, <code class="docutils literal notranslate"><span class="pre">False</span></code> on rollback (logged).  Callers must
+check the result.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span></p>
+</dd>
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cert</strong> (<em>SSHCertificate</em>)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -537,12 +558,12 @@ check the result — <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">(False,</span> <span class="pre">RevokeStatus.UNKNOWN_ERROR)</span></code> — unexpected internal error.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)">tuple</a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)">bool</a>, <a class="reference internal" href="tiny_ca.db.const.html#tiny_ca.db.const.RevokeStatus" title="tiny_ca.db.const.RevokeStatus">RevokeStatus</a>]</p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <a class="reference internal" href="tiny_ca.db.const.html#tiny_ca.db.const.RevokeStatus" title="tiny_ca.db.const.RevokeStatus"><code class="xref py py-class docutils literal notranslate"><span class="pre">RevokeStatus</span></code></a>]</span></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>serial_number</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>)</p></li>
-<li><p><strong>reason</strong> (<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.ReasonFlags" title="(in Cryptography v51.0.0-dev1)"><em>ReasonFlags</em></a>)</p></li>
+<li><p><strong>reason</strong> (<a class="reference external" href="https://cryptography.io/en/latest/x509/reference/#cryptography.x509.ReasonFlags" title="(in Cryptography v52.0.0-dev1)"><em>ReasonFlags</em></a>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -557,7 +578,7 @@ check the result — <code class="docutils literal notranslate"><span class="pre
 <dd class="field-odd"><p>Number of rows updated.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="tiny_ca.exc.html#tiny_ca.exc.DBOperationError" title="tiny_ca.exc.DBOperationError"><strong>DBOperationError</strong></a> – If the update fails (the transaction is rolled back).</p>
@@ -623,6 +644,7 @@ check the result — <code class="docutils literal notranslate"><span class="pre
 <li><a class="reference internal" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.get_revoked_certificates"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.get_revoked_certificates()</span></code></a></li>
 <li><a class="reference internal" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.list_all"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.list_all()</span></code></a></li>
 <li><a class="reference internal" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.register_cert_in_db"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.register_cert_in_db()</span></code></a></li>
+<li><a class="reference internal" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.register_ssh_cert"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.register_ssh_cert()</span></code></a></li>
 <li><a class="reference internal" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.revoke_certificate"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.revoke_certificate()</span></code></a></li>
 <li><a class="reference internal" href="#tiny_ca.db.sync_db_manager.SyncDBHandler.update_status_expired"><code class="docutils literal notranslate"><span class="pre">SyncDBHandler.update_status_expired()</span></code></a></li>
 </ul>
@@ -638,7 +660,7 @@ check the result — <code class="docutils literal notranslate"><span class="pre
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

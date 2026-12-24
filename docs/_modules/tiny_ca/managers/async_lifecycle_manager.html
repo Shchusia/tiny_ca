@@ -4,10 +4,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
-    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>tiny_ca.managers.async_lifecycle_manager - tiny_ca 1.0.0 documentation</title>
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>tiny_ca.managers.async_lifecycle_manager - tiny_ca 2.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -160,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">tiny_ca 1.0.0 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">tiny_ca 2.0.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
   
-  <span class="sidebar-brand-text">tiny_ca 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">tiny_ca 2.0.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -194,11 +195,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quick Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../high_assurance.html">High-Assurance Deployments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ssh.html">OpenSSH Certificates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/ca_factory.html">ca_factory</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/managers.html">Lifecycle Managers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/storage.html">Storage Backends</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/db.html">Database Layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/security.html">Signing and Audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules/ssh.html">OpenSSH Certificates API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/utils.html">Utilities</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/models.html">Configuration Models</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../modules/exceptions.html">Exceptions</a></li>
@@ -249,13 +252,14 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">Logger</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">cryptography</span><span class="w"> </span><span class="kn">import</span> <span class="n">x509</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cryptography.hazmat.primitives.serialization</span><span class="w"> </span><span class="kn">import</span> <span class="n">SSHCertificate</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca</span><span class="w"> </span><span class="kn">import</span> <span class="n">CertificateRecord</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca.audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuditLog</span><span class="p">,</span> <span class="n">certificate_fields</span><span class="p">,</span> <span class="n">crl_fields</span>
@@ -285,6 +289,11 @@
     <span class="n">NameConstraintsConfig</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_LOGGER</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca.ssh</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEFAULT_SSH_EXTENSIONS</span><span class="p">,</span>
+    <span class="n">sign_ssh_user_certificate</span><span class="p">,</span>
+    <span class="n">ssh_certificate_fields</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca.storage.async_local_storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncLocalStorage</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca.storage.const</span><span class="w"> </span><span class="kn">import</span> <span class="n">CryptoObject</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tiny_ca.utils.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">PrivateKey</span><span class="p">,</span> <span class="n">PublicKey</span>
@@ -419,6 +428,44 @@
             <span class="n">replaced</span><span class="o">=</span><span class="n">replaced</span><span class="p">,</span>
             <span class="n">delete_replaced_folder</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------</span>
+    <span class="c1"># OpenSSH</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="AsyncCertLifecycleManager.issue_ssh_certificate">
+<a class="viewcode-back" href="../../../modules/tiny_ca.managers.async_lifecycle_manager.html#tiny_ca.managers.async_lifecycle_manager.AsyncCertLifecycleManager.issue_ssh_certificate">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">issue_ssh_certificate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">ca_key</span><span class="p">:</span> <span class="n">PrivateKey</span><span class="p">,</span>
+        <span class="n">public_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">principals</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">key_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">ttl</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">,</span>
+        <span class="n">extensions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_SSH_EXTENSIONS</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SSHCertificate</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Async version of ``CertLifecycleManager.issue_ssh_certificate``."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_db</span><span class="p">()</span>
+        <span class="n">cert</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">to_thread</span><span class="p">(</span>
+            <span class="n">sign_ssh_user_certificate</span><span class="p">,</span>
+            <span class="n">ca_key</span><span class="p">,</span>
+            <span class="n">public_key</span><span class="p">,</span>
+            <span class="n">principals</span><span class="o">=</span><span class="n">principals</span><span class="p">,</span>
+            <span class="n">key_id</span><span class="o">=</span><span class="n">key_id</span><span class="p">,</span>
+            <span class="n">ttl</span><span class="o">=</span><span class="n">ttl</span><span class="p">,</span>
+            <span class="n">extensions</span><span class="o">=</span><span class="n">extensions</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_db</span><span class="o">.</span><span class="n">register_ssh_cert</span><span class="p">(</span><span class="n">cert</span><span class="p">):</span>  <span class="c1"># type: ignore[union-attr]</span>
+            <span class="k">raise</span> <span class="n">DBOperationError</span><span class="p">(</span>
+                <span class="s2">"register_ssh_cert"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"certificate serial=</span><span class="si">{</span><span class="n">cert</span><span class="o">.</span><span class="n">serial</span><span class="si">}</span><span class="s2"> was not stored"</span>
+            <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_audit</span><span class="p">(</span><span class="s2">"ssh_certificate.issued"</span><span class="p">,</span> <span class="n">ssh_certificate_fields</span><span class="p">(</span><span class="n">cert</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+            <span class="s2">"SSH certificate issued: key_id=</span><span class="si">%s</span><span class="s2">, serial=</span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span> <span class="n">key_id</span><span class="p">,</span> <span class="n">cert</span><span class="o">.</span><span class="n">serial</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">cert</span></div>
 
 
     <span class="c1"># ------------------------------------------------------------------</span>
@@ -1106,7 +1153,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

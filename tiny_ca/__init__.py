@@ -20,6 +20,7 @@ from .db import (
 from .managers import CertLifecycleManager
 from .models import CAConfig, ClientConfig, NameConstraintsConfig
 from .signing import CASigner, KeySigner, Pkcs11Signer
+from .ssh import sign_ssh_user_certificate, ssh_public_key
 from .storage import BaseStorage, LocalStorage
 
 __all__ = [
@@ -47,6 +48,8 @@ __all__ = [
     "ClientConfig",
     "NameConstraintsConfig",
     "AuditLog",
+    "sign_ssh_user_certificate",
+    "ssh_public_key",
 ]
 
-__version__ = "1.0.0"  # noqa
+__version__ = "2.0.0"  # noqa

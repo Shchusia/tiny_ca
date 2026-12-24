@@ -12,13 +12,14 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from logging import Logger
 from pathlib import Path
 from typing import Any
 import warnings
 
 from cryptography import x509
+from cryptography.hazmat.primitives.serialization import SSHCertificate
 
 from tiny_ca import CertificateRecord
 from tiny_ca.audit import AuditLog, certificate_fields, crl_fields
@@ -48,6 +49,11 @@ from tiny_ca.models.certificate import (
     NameConstraintsConfig,
 )
 from tiny_ca.settings import DEFAULT_LOGGER
+from tiny_ca.ssh import (
+    DEFAULT_SSH_EXTENSIONS,
+    sign_ssh_user_certificate,
+    ssh_certificate_fields,
+)
 from tiny_ca.storage.async_local_storage import AsyncLocalStorage
 from tiny_ca.storage.const import CryptoObject
 from tiny_ca.utils.keys import PrivateKey, PublicKey
@@ -172,6 +178,41 @@ class AsyncCertLifecycleManager:
             replaced=replaced,
             delete_replaced_folder=True,
         )
+
+    # ------------------------------------------------------------------
+    # OpenSSH
+    # ------------------------------------------------------------------
+
+    async def issue_ssh_certificate(
+        self,
+        ca_key: PrivateKey,
+        public_key: str,
+        *,
+        principals: Sequence[str],
+        key_id: str,
+        ttl: timedelta,
+        extensions: Sequence[str] = DEFAULT_SSH_EXTENSIONS,
+    ) -> SSHCertificate:
+        """Async version of ``CertLifecycleManager.issue_ssh_certificate``."""
+        self._require_db()
+        cert = await asyncio.to_thread(
+            sign_ssh_user_certificate,
+            ca_key,
+            public_key,
+            principals=principals,
+            key_id=key_id,
+            ttl=ttl,
+            extensions=extensions,
+        )
+        if not await self._db.register_ssh_cert(cert):  # type: ignore[union-attr]
+            raise DBOperationError(
+                "register_ssh_cert", f"certificate serial={cert.serial} was not stored"
+            )
+        await self._audit("ssh_certificate.issued", ssh_certificate_fields(cert))
+        self._logger.info(
+            "SSH certificate issued: key_id=%s, serial=%d", key_id, cert.serial
+        )
+        return cert
 
     # ------------------------------------------------------------------
     # Revocation / CRL

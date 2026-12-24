@@ -27,6 +27,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Generator
 
 from cryptography import x509
+from cryptography.hazmat.primitives.serialization import SSHCertificate
 
 from tiny_ca.const import CertType
 
@@ -262,3 +263,20 @@ class BaseDB(ABC):
         int
             Number of rows updated.  Returns ``0`` on error (after logging).
         """
+
+    def register_ssh_cert(self, cert: SSHCertificate) -> bool:
+        """
+        Persist a newly issued OpenSSH certificate.
+
+        Not abstract, so that adapters written before 2.0 keep working for
+        X.509.
+
+        Returns
+        -------
+        bool
+            ``True`` if the record was committed; ``False`` if the operation
+            was rolled back.
+        """
+        raise NotImplementedError(
+            f"{type(self).__name__} does not support SSH certificates"
+        )
